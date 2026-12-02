@@ -7,23 +7,22 @@ import HeaderNav from "./header-nav";
 import CartButton from "./cart-button";
 import MobileMenu from "./mobile-menu";
 
-const iconLink =
-  "grid size-10 place-items-center text-paper/85 transition-colors hover:text-mint";
+const iconLink = "grid size-10 place-items-center rounded-full text-ink transition-colors hover:bg-surface";
 
 export default function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 bg-ink text-paper">
-      <div className="mx-auto flex h-16 max-w-[1400px] items-center gap-2 px-3 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
+      <div className="mx-auto flex h-16 max-w-[1320px] items-center gap-2 px-3 sm:px-6">
         <MobileMenu items={mainNav} />
 
-        <Link href="/" className="mr-auto flex shrink-0 items-center lg:mr-8" aria-label={`${siteConfig.name} home`}>
+        <Link href="/" className="mr-auto shrink-0 lg:mr-10" aria-label={`${siteConfig.name} home`}>
           <Image
-            src="/images/brand/logo-on-dark.png"
+            src="/images/brand/logo-on-light.png"
             alt={siteConfig.name}
             width={720}
             height={353}
             preload
-            className="h-9 w-auto sm:h-10"
+            className="h-9 w-auto"
           />
         </Link>
 

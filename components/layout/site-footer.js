@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { Phone, MessageCircle, Mail, MapPin } from "lucide-react";
 import { mainNav, helpNav, legalNav } from "@/lib/navigation";
 import { siteConfig } from "@/lib/site-config";
 
@@ -8,8 +9,8 @@ const PAYMENTS = ["Cash on delivery", "bKash", "Nagad", "Rocket", "Visa", "Maste
 function Column({ title, children }) {
   return (
     <div>
-      <h2 className="chart-label mb-4 text-paper/45">{title}</h2>
-      <ul className="space-y-2.5 text-[14px] text-paper/80">{children}</ul>
+      <h2 className="mb-4 text-[14px] font-semibold text-white">{title}</h2>
+      <ul className="space-y-2.5 text-[14px] text-white/65">{children}</ul>
     </div>
   );
 }
@@ -18,19 +19,13 @@ export default function SiteFooter() {
   const { contact, showroom } = siteConfig;
 
   return (
-    <footer className="bg-ink text-paper">
-      <div className="mx-auto max-w-[1400px] px-5 pb-8 pt-16 sm:px-6">
+    <footer className="mt-20 bg-ink text-white">
+      <div className="mx-auto max-w-[1320px] px-4 pb-8 pt-14 sm:px-6">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Image
-              src="/images/brand/logo-on-dark.png"
-              alt={siteConfig.name}
-              width={720}
-              height={353}
-              className="h-16 w-auto"
-            />
-            <p className="mt-6 max-w-xs text-[14px] leading-relaxed text-paper/65">
-              Frames, shades and phones from one counter at {showroom.mall}. Order here and pay when it reaches you.
+            <Image src="/images/brand/logo-on-dark.png" alt={siteConfig.name} width={720} height={353} className="h-14 w-auto" />
+            <p className="mt-5 max-w-xs text-[14px] leading-relaxed text-white/60">
+              Sunglasses, power glasses, phones and accessories. Visit our showroom at {showroom.mall} or order online.
             </p>
           </div>
 
@@ -38,60 +33,57 @@ export default function SiteFooter() {
             <Column title="Shop">
               {mainNav.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="hover:text-mint">{l.label}</Link>
+                  <Link href={l.href} className="hover:text-white">{l.label}</Link>
                 </li>
               ))}
             </Column>
             <Column title="Help">
               {helpNav.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="hover:text-mint">{l.label}</Link>
+                  <Link href={l.href} className="hover:text-white">{l.label}</Link>
                 </li>
               ))}
             </Column>
-            <Column title="Talk to us">
+            <Column title="Contact">
               <li>
-                <a href={contact.phoneHref} className="hover:text-mint">{contact.phone}</a>
-              </li>
-              <li>
-                <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="hover:text-mint">
-                  WhatsApp {contact.whatsapp}
+                <a href={contact.phoneHref} className="flex items-center gap-2 hover:text-white">
+                  <Phone className="size-4 shrink-0" strokeWidth={1.75} /> {contact.phone}
                 </a>
               </li>
               <li>
-                <a href={contact.messengerHref} target="_blank" rel="noopener noreferrer" className="hover:text-mint">Messenger</a>
+                <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white">
+                  <MessageCircle className="size-4 shrink-0" strokeWidth={1.75} /> {contact.whatsapp}
+                </a>
               </li>
               <li>
-                <a href={`mailto:${contact.email}`} className="break-all hover:text-mint">{contact.email}</a>
+                <a href={`mailto:${contact.email}`} className="flex items-center gap-2 break-all hover:text-white">
+                  <Mail className="size-4 shrink-0" strokeWidth={1.75} /> {contact.email}
+                </a>
+              </li>
+              <li className="flex gap-2">
+                <MapPin className="mt-0.5 size-4 shrink-0" strokeWidth={1.75} />
+                <span>
+                  Level {showroom.unit.level}, Block {showroom.unit.block}, Shop {showroom.unit.shop}, {showroom.mall}
+                </span>
               </li>
             </Column>
           </div>
         </div>
 
-        <div className="mt-14 grid gap-6 border-t border-paper/15 pt-6 lg:grid-cols-12 lg:items-start">
-          <address className="not-italic text-[13px] leading-relaxed text-paper/60 lg:col-span-5">
-            Level {showroom.unit.level}, Block {showroom.unit.block}, Shop {showroom.unit.shop}
-            <br />
-            {showroom.mall}, {showroom.street}
-          </address>
-          <ul className="flex flex-wrap gap-2 lg:col-span-7 lg:justify-end" aria-label="Payment methods">
+        <div className="mt-12 flex flex-col gap-5 border-t border-white/10 pt-6 lg:flex-row lg:items-center lg:justify-between">
+          <ul className="flex flex-wrap gap-2" aria-label="Payment methods">
             {PAYMENTS.map((p) => (
-              <li key={p} className="border border-paper/20 px-2.5 py-1 font-mono text-[11px] text-paper/70">
+              <li key={p} className="rounded-md bg-white/10 px-2.5 py-1 text-[12px] text-white/80">
                 {p}
               </li>
             ))}
           </ul>
-        </div>
-
-        <div className="mt-8 flex flex-col gap-3 text-[12px] text-paper/45 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {siteConfig.legalName}. All rights reserved.</p>
-          <ul className="flex gap-5">
+          <div className="flex flex-wrap items-center gap-5 text-[13px] text-white/50">
+            <p>© {siteConfig.legalName}</p>
             {legalNav.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className="hover:text-paper">{l.label}</Link>
-              </li>
+              <Link key={l.href} href={l.href} className="hover:text-white">{l.label}</Link>
             ))}
-          </ul>
+          </div>
         </div>
       </div>
     </footer>

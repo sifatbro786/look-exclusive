@@ -1,47 +1,63 @@
-import Hero from "@/components/home/hero";
-import TrustRow from "@/components/home/trust-row";
-import CounterCategories from "@/components/home/counter-categories";
-import ProductRail from "@/components/home/product-rail";
+import HeroSlider from "@/components/home/hero-slider";
+import QuickLinks from "@/components/home/quick-links";
+import TrustStrip from "@/components/home/trust-strip";
+import ProductTabs from "@/components/home/product-tabs";
+import CategoryTiles from "@/components/home/category-tiles";
 import FlashDeals from "@/components/home/flash-deals";
-import FrameShapes from "@/components/home/frame-shapes";
-import LensGuide from "@/components/home/lens-guide";
-import PowerSteps from "@/components/home/power-steps";
-import PhonesBand from "@/components/home/phones-band";
-import Showroom from "@/components/home/showroom";
+import ShopByShape from "@/components/home/shop-by-shape";
+import PowerGlasses from "@/components/home/power-glasses";
+import VisitStore from "@/components/home/visit-store";
 import Faq from "@/components/home/faq";
-import SectionHead from "@/components/ui/section-head";
-import { getCategories, getFlashDeals, getFrameShapes, getProducts } from "@/lib/data/catalog";
+import SectionTitle from "@/components/ui/section-title";
+import ProductGrid from "@/components/ui/product-grid";
+import { getBanners, getCategories, getFlashDeals, getFrameShapes, getProducts } from "@/lib/data/catalog";
 
 export default async function HomePage() {
-  // All readers are cached functions, so this whole page prerenders at build
-  // time and revalidates by the "catalog" tag once data comes from MongoDB.
-  const [categories, shapes, flash, newEyewear, phones, accessories] = await Promise.all([
+  // Every reader is a cached function, so the page prerenders at build time and
+  // revalidates by tag ("catalog", "banners") once data comes from MongoDB.
+  const [banners, categories, shapes, flash, fresh, best, sale, phones] = await Promise.all([
+    getBanners(),
     getCategories(),
     getFrameShapes(),
-    getFlashDeals(3),
-    getProducts({ tag: "new", sort: "newest", perPage: 8 }),
-    getProducts({ category: "phones", sort: "newest", perPage: 4 }),
-    getProducts({ category: "accessories", perPage: 5 }),
+    getFlashDeals(4),
+    getProducts({ tag: "new", perPage: 8 }),
+    getProducts({ tag: "bestseller", perPage: 8 }),
+    getProducts({ onSale: true, perPage: 8 }),
+    getProducts({ category: "phones", perPage: 4 }),
   ]);
 
   return (
-    <>
-      <Hero />
-      <TrustRow />
-      <CounterCategories categories={categories} />
+    <div className="mx-auto max-w-[1320px] space-y-14 px-4 pt-4 sm:space-y-20 sm:px-6 sm:pt-6">
+      <h1 className="sr-only">Look Exclusive: sunglasses, power glasses, phones and accessories in Dhaka</h1>
 
-      <section className="mx-auto max-w-[1400px] px-4 pb-16 sm:px-6 sm:pb-24">
-        <SectionHead index="02" label="New on the counter" title="Just in this month." href="/shop?tag=new" linkLabel="All new arrivals" />
-        <ProductRail products={newEyewear.products} />
+      <div className="space-y-5">
+        <HeroSlider banners={banners} />
+        <QuickLinks />
+      </div>
+
+      <TrustStrip />
+
+      <ProductTabs
+        title="Shop eyewear and more"
+        tabs={[
+          { key: "new", label: "New in", products: fresh.products, href: "/shop?tag=new" },
+          { key: "best", label: "Best sellers", products: best.products, href: "/shop?tag=bestseller" },
+          { key: "sale", label: "On sale", products: sale.products, href: "/offers" },
+        ]}
+      />
+
+      <CategoryTiles categories={categories} />
+      <FlashDeals deals={flash} />
+      <ShopByShape shapes={shapes} />
+      <PowerGlasses />
+
+      <section>
+        <SectionTitle title="Phones" subtitle="Official and unofficial, warranty shown on every listing." href="/shop/phones" />
+        <ProductGrid products={phones.products} />
       </section>
 
-      <FlashDeals deals={flash} />
-      <FrameShapes shapes={shapes} />
-      <LensGuide />
-      <PowerSteps />
-      <PhonesBand phones={phones.products} accessories={accessories.products} />
-      <Showroom />
+      <VisitStore />
       <Faq />
-    </>
+    </div>
   );
 }

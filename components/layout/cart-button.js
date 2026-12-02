@@ -10,12 +10,12 @@ export default function CartButton() {
   return (
     <Link
       href="/cart"
-      className="relative grid size-10 place-items-center text-paper/85 transition-colors hover:text-mint"
+      className="relative grid size-10 place-items-center rounded-full text-ink transition-colors hover:bg-surface"
       aria-label={count ? `Cart, ${count} items` : "Cart"}
     >
       <ShoppingBag className="size-[19px]" strokeWidth={1.75} />
       {count > 0 && (
-        <span className="absolute right-0.5 top-1 grid min-w-[18px] place-items-center rounded-full bg-mint px-1 font-mono text-[10px] font-medium leading-[18px] text-ink">
+        <span className="absolute right-0.5 top-0.5 grid min-w-[18px] place-items-center rounded-full bg-ink px-1 text-[10px] font-semibold leading-[18px] text-white">
           {count > 9 ? "9+" : count}
         </span>
       )}

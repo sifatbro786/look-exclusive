@@ -1,14 +1,15 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import ProductCard from "@/components/ui/product-card";
+import { Zap } from "lucide-react";
+import ProductGrid from "@/components/ui/product-grid";
 import Countdown from "./countdown";
 
 /**
- * Flash price band. The earliest end time drives the clock. Once it passes, the
- * band hides itself on the client instead of showing a stale price until the
- * next revalidation. (From Phase 3 the server also refuses expired flash
- * prices at checkout, so this is purely presentational.)
+ * Flash sale block. The earliest end time drives the clock. Once it passes the
+ * block hides itself instead of showing a stale price until the next
+ * revalidation. (From Phase 3 the server also refuses expired flash prices at
+ * checkout, so this is presentation only.)
  */
 export default function FlashDeals({ deals }) {
   const [expired, setExpired] = useState(false);
@@ -18,29 +19,23 @@ export default function FlashDeals({ deals }) {
   const endsAt = deals.map((d) => d.endsAt).sort()[0];
 
   return (
-    <section className="bg-ink text-paper">
-      <div className="mx-auto grid max-w-[1400px] gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:items-center lg:py-20">
-        <div className="lg:col-span-4">
-          <p className="chart-label mb-4 flex items-center gap-3 text-paper/55">
-            <span className="text-mint">03</span>
-            <span className="h-px w-8 bg-paper/30" />
-            Flash prices
-          </p>
-          <h2 className="display text-[clamp(1.9rem,4vw,3rem)]">Lower prices, while the clock runs.</h2>
-          <div className="mt-6">
-            <Countdown endsAt={endsAt} onExpire={onExpire} />
+    <section className="rounded-[20px] bg-surface p-4 sm:p-6 lg:p-8">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <span className="grid size-10 place-items-center rounded-full bg-sale text-white">
+            <Zap className="size-5" strokeWidth={2} fill="currentColor" />
+          </span>
+          <div>
+            <h2 className="text-[22px] font-semibold leading-tight sm:text-[26px]">Flash sale</h2>
+            <p className="text-[14px] text-muted">Limited stock at these prices</p>
           </div>
-          <p className="mt-4 text-[13px] text-paper/55">Limited stock at these prices. Not combined with coupons.</p>
         </div>
-
-        <ul className="grid gap-5 sm:grid-cols-3 lg:col-span-8 [&_h3]:text-paper [&_.text-muted]:text-paper/55 [&_s]:text-paper/45">
-          {deals.map((d) => (
-            <li key={d.id}>
-              <ProductCard product={d} flashPrice={d.flashPrice} sizes="(min-width:1024px) 20vw, (min-width:640px) 30vw, 90vw" />
-            </li>
-          ))}
-        </ul>
+        <div className="flex items-center gap-3">
+          <span className="hidden text-[14px] text-muted sm:inline">Ends in</span>
+          <Countdown endsAt={endsAt} onExpire={onExpire} />
+        </div>
       </div>
+      <ProductGrid products={deals} />
     </section>
   );
 }

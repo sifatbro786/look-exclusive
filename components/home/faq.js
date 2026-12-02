@@ -32,27 +32,21 @@ function getFaqs() {
 export default function Faq() {
   const faqs = getFaqs();
   return (
-    <section className="border-t border-line">
-      <div className="mx-auto grid max-w-[1400px] gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <p className="chart-label mb-4 flex items-center gap-3 text-muted">
-            <span className="text-ink">09</span>
-            <span className="h-px w-8 bg-ink/30" />
-            Before you ask
-          </p>
-          <h2 className="display text-[clamp(1.9rem,4vw,3rem)]">The questions we get in the inbox.</h2>
-        </div>
-        <div className="divide-y divide-line border-y border-line lg:col-span-8">
-          {faqs.map((f) => (
-            <details key={f.q} className="group py-1">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-[16px] font-semibold [&::-webkit-details-marker]:hidden">
-                {f.q}
-                <Plus className="size-5 shrink-0 transition-transform duration-300 group-open:rotate-45" strokeWidth={1.5} />
-              </summary>
-              <p className="max-w-2xl pb-5 text-[14.5px] leading-relaxed text-ink-2">{f.a}</p>
-            </details>
-          ))}
-        </div>
+    <section className="grid gap-8 lg:grid-cols-[1fr_2fr]">
+      <div>
+        <h2 className="text-[24px] font-semibold leading-tight sm:text-[28px]">Common questions</h2>
+        <p className="mt-2 text-[15px] text-muted">Anything else? Message us on WhatsApp.</p>
+      </div>
+      <div className="space-y-2">
+        {faqs.map((f) => (
+          <details key={f.q} className="group rounded-[var(--radius-card)] bg-surface px-5 open:bg-white open:ring-1 open:ring-line">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-[15.5px] font-medium [&::-webkit-details-marker]:hidden">
+              {f.q}
+              <Plus className="size-5 shrink-0 text-muted transition-transform duration-300 group-open:rotate-45" strokeWidth={1.75} />
+            </summary>
+            <p className="max-w-2xl pb-5 text-[14.5px] leading-relaxed text-ink-2">{f.a}</p>
+          </details>
+        ))}
       </div>
     </section>
   );

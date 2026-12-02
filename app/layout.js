@@ -7,22 +7,10 @@ import SiteFooter from "@/components/layout/site-footer";
 
 // Fonts are self hosted from app/fonts so builds never depend on reaching
 // Google Fonts (the Hostinger VPS build in Phase 5 included).
-const archivo = localFont({
-  src: "./fonts/archivo-var.woff2",
-  variable: "--font-archivo",
+const onest = localFont({
+  src: "./fonts/onest-var.woff2",
   weight: "100 900",
-  display: "swap",
-  // Archivo ships a width axis; declaring the range lets font-stretch: 125%
-  // select the real expanded cut instead of a synthesised one.
-  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
-});
-
-const plexMono = localFont({
-  src: [
-    { path: "./fonts/plex-mono-400.woff2", weight: "400" },
-    { path: "./fonts/plex-mono-500.woff2", weight: "500" },
-  ],
-  variable: "--font-plex-mono",
+  variable: "--font-onest",
   display: "swap",
 });
 
@@ -37,15 +25,6 @@ const hindSiliguri = localFont({
   display: "swap",
   preload: false,
   declarations: [{ prop: "unicode-range", value: "U+0964-0965, U+0980-09FE, U+200C-200D, U+25CC" }],
-});
-
-// Handwriting, used only for small human accents (the prescription card, tags).
-const caveat = localFont({
-  src: "./fonts/caveat-600.woff2",
-  variable: "--font-caveat",
-  weight: "600",
-  display: "swap",
-  preload: false,
 });
 
 export const metadata = {
@@ -64,19 +43,19 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#0d0e0e",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${plexMono.variable} ${hindSiliguri.variable} ${caveat.variable}`}
+      className={`${onest.variable} ${hindSiliguri.variable}`}
     >
-      <body className="flex min-h-dvh flex-col" suppressHydrationWarning>
+      <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-100 focus:bg-mint focus:px-3 focus:py-2 focus:text-ink"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-md focus:bg-ink focus:px-3 focus:py-2 focus:text-white"
         >
           Skip to content
         </a>

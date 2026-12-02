@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Menu, X, Phone, MessageCircle } from "lucide-react";
+import { Menu, X, Phone, MessageCircle, ChevronRight } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 
 export default function MobileMenu({ items }) {
   const [open, setOpen] = useState(false);
 
-  // Lock page scroll and allow Escape while the sheet is open.
+  // Lock page scroll and allow Escape while the drawer is open.
   useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
@@ -22,13 +22,14 @@ export default function MobileMenu({ items }) {
   }, [open]);
 
   const close = () => setOpen(false);
+  const tab = open ? 0 : -1;
 
   return (
     <>
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="grid size-10 place-items-center text-paper lg:hidden"
+        className="grid size-10 place-items-center rounded-full hover:bg-surface lg:hidden"
         aria-label="Open menu"
         aria-expanded={open}
         aria-controls="mobile-menu"
@@ -37,54 +38,70 @@ export default function MobileMenu({ items }) {
       </button>
 
       <div
+        onClick={close}
+        aria-hidden="true"
+        className={`fixed inset-0 z-50 bg-ink/40 transition-opacity duration-300 lg:hidden ${
+          open ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      />
+
+      <div
         id="mobile-menu"
         role="dialog"
         aria-modal="true"
         aria-label="Menu"
-        className={`fixed inset-0 z-50 flex flex-col bg-ink text-paper transition-[opacity,visibility] duration-300 lg:hidden ${
-          open ? "visible opacity-100" : "invisible opacity-0"
+        className={`fixed inset-y-0 left-0 z-50 flex w-[86%] max-w-sm flex-col bg-white shadow-xl transition-transform duration-300 ease-[var(--ease-out-soft)] lg:hidden ${
+          open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="flex h-16 items-center justify-between px-3">
-          <span className="chart-label pl-2 text-paper/50">Menu</span>
-          <button type="button" onClick={close} className="grid size-10 place-items-center" aria-label="Close menu">
+        <div className="flex h-16 items-center justify-between border-b border-line px-4">
+          <span className="text-[15px] font-semibold">Menu</span>
+          <button type="button" onClick={close} className="grid size-10 place-items-center rounded-full hover:bg-surface" aria-label="Close menu" tabIndex={tab}>
             <X className="size-5" strokeWidth={1.75} />
           </button>
         </div>
 
-        <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-5 pt-4">
-          <ol className="border-t border-paper/15">
-            {items.map((item, i) => (
-              <li key={item.href} className="border-b border-paper/15">
+        <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-2 py-3">
+          <ul>
+            {items.map((item) => (
+              <li key={item.href}>
                 <Link
                   href={item.href}
                   onClick={close}
-                  className="flex items-baseline gap-4 py-4"
-                  tabIndex={open ? 0 : -1}
+                  tabIndex={tab}
+                  className="flex items-center justify-between rounded-xl px-3 py-3.5 text-[16px] font-medium hover:bg-surface"
                 >
-                  <span className="font-mono text-xs text-mint">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="display text-[2rem] leading-none">{item.label}</span>
+                  {item.label}
+                  <ChevronRight className="size-4 text-muted" strokeWidth={1.75} />
                 </Link>
               </li>
             ))}
-          </ol>
-          <div className="mt-6 flex gap-6 text-sm text-paper/70">
-            <Link href="/account" onClick={close} tabIndex={open ? 0 : -1}>Account</Link>
-            <Link href="/wishlist" onClick={close} tabIndex={open ? 0 : -1}>Wishlist</Link>
-            <Link href="/track-order" onClick={close} tabIndex={open ? 0 : -1}>Track order</Link>
-          </div>
+          </ul>
+          <ul className="mt-3 border-t border-line px-3 pt-4 text-[14.5px] text-ink-2">
+            {[
+              ["/account", "My account"],
+              ["/wishlist", "Wishlist"],
+              ["/track-order", "Track your order"],
+            ].map(([href, label]) => (
+              <li key={href}>
+                <Link href={href} onClick={close} tabIndex={tab} className="block py-2.5 hover:text-ink">
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </nav>
 
-        <div className="grid grid-cols-2 border-t border-paper/15">
-          <a href={siteConfig.contact.phoneHref} className="flex items-center justify-center gap-2 py-4 text-sm" tabIndex={open ? 0 : -1}>
-            <Phone className="size-4" strokeWidth={1.75} /> Call us
+        <div className="grid grid-cols-2 gap-2 border-t border-line p-4">
+          <a href={siteConfig.contact.phoneHref} tabIndex={tab} className="flex items-center justify-center gap-2 rounded-full border border-line py-3 text-sm font-medium">
+            <Phone className="size-4" strokeWidth={1.75} /> Call
           </a>
           <a
             href={siteConfig.contact.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 border-l border-paper/15 bg-mint py-4 text-sm font-medium text-ink"
-            tabIndex={open ? 0 : -1}
+            tabIndex={tab}
+            className="flex items-center justify-center gap-2 rounded-full bg-ink py-3 text-sm font-medium text-white"
           >
             <MessageCircle className="size-4" strokeWidth={1.75} /> WhatsApp
           </a>

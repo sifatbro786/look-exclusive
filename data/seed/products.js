@@ -272,6 +272,7 @@ const powerGlasses = [
     attributes: { frameShape: "rimless", frameMaterial: "Titanium alloy", lens: [], size: { lens: 54, bridge: 17, temple: 140 } },
     lensEligible: true,
     tags: ["bestseller"],
+    flashSale: { price: 1190, endsAt: "2026-12-31T23:59:00+06:00" },
     shortDescription: "Barely there rimless frame with flexible TR90 temples.",
     createdAt: "2026-10-05",
   }),

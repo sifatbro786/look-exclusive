@@ -2,25 +2,24 @@ import Link from "next/link";
 import Image from "next/image";
 import Price from "@/components/ui/price";
 import AccessoryArt from "@/components/ui/accessory-art";
-import { formatTaka } from "@/lib/format";
-import { siteConfig } from "@/lib/site-config";
 
 /**
  * Catalogue card. Takes the view model from lib/catalog/view.js (toCard), never
- * a raw product, so the raw shape can change without touching every grid.
+ * a raw product, so the stored shape can change without touching every grid.
  *
- * Image ratio is 4:3: eyewear is a landscape object and the client's own
- * photography is shot that way, so the frame is never cropped to a sliver.
+ * Image ratio is 4:3 because eyewear is a wide object and the client's photos
+ * are shot that way; a square or portrait tile would crop the temples.
  */
-export default function ProductCard({ product, sizes = "(min-width:1024px) 25vw, (min-width:640px) 45vw, 75vw", flashPrice }) {
-  const { href, name, brandName, image, hoverImage, art, price, compareAtPrice, discount, swatches, meta, badges, inStock, lensEligible } = product;
+export default function ProductCard({ product, flashPrice, sizes = "(min-width:1024px) 23vw, (min-width:640px) 45vw, 70vw" }) {
+  const { href, name, brandName, image, hoverImage, art, price, compareAtPrice, discount, swatches, meta, badges, inStock } = product;
   const shownPrice = flashPrice ?? price;
   const shownCompare = flashPrice ? Math.max(price, compareAtPrice ?? 0) : compareAtPrice;
+  const off = flashPrice ? Math.round(((shownCompare - flashPrice) / shownCompare) * 100) : discount;
 
   return (
     <article className="group relative">
-      <Link href={href} className="block" aria-label={`${brandName} ${name}`}>
-        <div className="relative aspect-[4/3] overflow-hidden border border-line bg-card">
+      <Link href={href} className="block">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] bg-surface">
           {image ? (
             <>
               <Image
@@ -28,9 +27,9 @@ export default function ProductCard({ product, sizes = "(min-width:1024px) 25vw,
                 alt={image.alt ?? name}
                 fill
                 sizes={sizes}
-                className={`object-cover transition-[opacity,transform] duration-700 ease-[var(--ease-lens)] group-hover:scale-[1.03] ${
+                className={`object-cover transition duration-500 ease-[var(--ease-out-soft)] group-hover:scale-[1.03] ${
                   hoverImage ? "group-hover:opacity-0" : ""
-                }`}
+                } ${inStock ? "" : "opacity-60"}`}
               />
               {hoverImage && (
                 <Image
@@ -38,62 +37,52 @@ export default function ProductCard({ product, sizes = "(min-width:1024px) 25vw,
                   alt=""
                   fill
                   sizes={sizes}
-                  className="object-cover opacity-0 transition-opacity duration-700 ease-[var(--ease-lens)] group-hover:opacity-100"
+                  className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                 />
               )}
             </>
           ) : (
-            <div className="paper-grain absolute inset-0 grid place-items-center bg-paper-2 text-ink/70">
-              <AccessoryArt art={art} className="size-[58%] transition-transform duration-700 group-hover:scale-105" />
-              <span className="chart-label absolute bottom-2.5 left-3 text-[9px] text-muted">Sketch, photo soon</span>
+            <div className="absolute inset-0 grid place-items-center text-ink/60">
+              <AccessoryArt art={art} className="size-1/2 transition-transform duration-500 group-hover:scale-105" />
             </div>
           )}
 
-          {badges.length > 0 && (
-            <ul className="absolute left-2.5 top-2.5 flex flex-wrap gap-1">
+          <div className="absolute inset-x-2.5 top-2.5 flex items-start justify-between gap-2">
+            <ul className="flex flex-wrap gap-1">
               {badges.slice(0, 2).map((b) => (
-                <li key={b} className="bg-paper/95 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-ink">
+                <li key={b} className="rounded-md bg-white px-1.5 py-0.5 text-[11px] font-medium text-ink shadow-[0_1px_2px_rgba(0,0,0,0.06)]">
                   {b}
                 </li>
               ))}
             </ul>
-          )}
-          {(flashPrice || discount > 0) && inStock && (
-            <span className="absolute right-2.5 top-2.5 bg-signal px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-paper">
-              {flashPrice ? "Flash" : `${discount}% off`}
-            </span>
-          )}
+            {off > 0 && inStock && (
+              <span className="shrink-0 rounded-md bg-sale px-1.5 py-0.5 text-[11px] font-semibold text-white">-{off}%</span>
+            )}
+          </div>
           {!inStock && (
-            <span className="absolute inset-x-0 bottom-0 bg-ink/85 py-1.5 text-center font-mono text-[10px] uppercase tracking-[0.2em] text-paper">
-              Sold out
-            </span>
+            <span className="absolute bottom-2.5 left-2.5 rounded-md bg-ink px-2 py-0.5 text-[11px] font-medium text-white">Sold out</span>
           )}
         </div>
 
-        <div className="pt-3">
-          <div className="flex items-center justify-between gap-3">
-            <p className="chart-label truncate text-[10px] text-muted">{brandName}</p>
+        <div className="px-0.5 pt-3">
+          <div className="flex items-center justify-between gap-2">
+            <p className="truncate text-[12.5px] text-muted">{brandName}</p>
             {swatches.length > 1 && (
               <ul className="flex shrink-0 items-center gap-1" aria-label={`${swatches.length} colours`}>
                 {swatches.slice(0, 4).map((s) => (
                   <li
                     key={s.value}
                     title={s.value}
-                    className="size-2.5 rounded-full ring-1 ring-ink/20"
+                    className="size-3 rounded-full ring-1 ring-black/10"
                     style={{ backgroundColor: s.swatch }}
                   />
                 ))}
               </ul>
             )}
           </div>
-          <h3 className="mt-1 text-[15px] font-semibold leading-snug [font-stretch:105%] group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
-            {name}
-          </h3>
-          {meta && <p className="mt-0.5 truncate font-mono text-[11.5px] text-muted">{meta}</p>}
-          <Price price={shownPrice} compareAtPrice={shownCompare} className="mt-2" />
-          {lensEligible && (
-            <p className="mt-1 text-[12px] text-mint-ink">+ your power lens from {formatTaka(siteConfig.policies.lensFrom)}</p>
-          )}
+          <h3 className="mt-0.5 line-clamp-1 text-[15px] font-medium">{name}</h3>
+          {meta && <p className="mt-0.5 truncate text-[12.5px] text-muted">{meta}</p>}
+          <Price price={shownPrice} compareAtPrice={shownCompare} className="mt-1.5" />
         </div>
       </Link>
     </article>
