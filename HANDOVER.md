@@ -90,8 +90,12 @@ hidden tab/reduced motion, arrows on md+, dots. Future fields: startsAt, endsAt,
 ### Design system
 
 Tokens (`app/globals.css`): white page, `surface #f4f4f1` behind product photos,
-`ink #121313`, `ink-2`, `muted`, `line`, `mint #a7ffd7` (exact logo colour, small
-accents only), `brand #0e5c46` (mint darkened for text/fills on white), `sale`.
+`ink #121313`, `ink-2`, `muted`, `line`, mint family: `mint #a7ffd7` is the exact logo colour but
+looks neon at panel size (owner rejected it on the power glasses panel), so it is
+for tiny accents only. Larger areas use desaturated tints of the same hue:
+`mint-200 #cfeee0` (announcement bar, icon circles, tile arrow hover) and
+`mint-100 #e8f5ef` (power glasses panel, showroom panel). Never behind product
+photos (keeps photo colours true; product tiles stay on `surface`), `brand #0e5c46` (mint darkened for text/fills on white), `sale`.
 Radius `--radius-card` 14px, large blocks 20px, pills for buttons/chips.
 One font, Onest; hierarchy by size/weight only. Section heads are a plain h2 +
 optional subtitle + "View all" (`SectionTitle`). No eyebrows, no mono labels,

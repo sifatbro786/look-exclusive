@@ -16,7 +16,16 @@
   --color-ink-2: #3c3e3d;
   --color-muted: #737570;
   --color-line: #e5e5e0;
+  /*
+    Mint family. #a7ffd7 is the exact logo colour but it is neon at panel
+    size, so large areas use desaturated tints of the same hue instead.
+    - mint     : logo colour, tiny accents only (dots, selection)
+    - mint-200 : bars, chips, icon circles
+    - mint-100 : large panels
+  */
   --color-mint: #a7ffd7;
+  --color-mint-200: #cfeee0;
+  --color-mint-100: #e8f5ef;
   --color-brand: #0e5c46; /* logo mint darkened for text and fills on white */
   --color-sale: #d43f2a;
 

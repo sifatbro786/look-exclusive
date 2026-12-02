@@ -17,7 +17,7 @@ export default function VisitStore() {
         />
       </div>
 
-      <div className="flex flex-col justify-between gap-8 rounded-[20px] bg-surface p-6 sm:p-10">
+      <div className="flex flex-col justify-between gap-8 rounded-[20px] bg-mint-100 p-6 sm:p-10">
         <div>
           <h2 className="text-[24px] font-semibold leading-tight sm:text-[30px]">Try them on at our showroom</h2>
           <ul className="mt-6 space-y-3.5 text-[15px] text-ink-2">
@@ -54,7 +54,7 @@ export default function VisitStore() {
           rel="noopener noreferrer"
           className="flex items-center gap-4 rounded-[var(--radius-card)] bg-white p-4 transition-shadow hover:shadow-sm"
         >
-          <span className="grid size-12 shrink-0 place-items-center rounded-full bg-mint">
+          <span className="grid size-12 shrink-0 place-items-center rounded-full bg-mint-200">
             <Star className="size-5" strokeWidth={1.75} fill="currentColor" />
           </span>
           <span className="text-[14.5px]">

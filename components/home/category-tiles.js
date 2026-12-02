@@ -40,7 +40,7 @@ export default function CategoryTiles({ categories }) {
                 )}
                 <span className="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-full bg-white py-2 pl-4 pr-2 text-[14px] font-medium shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
                   {c.shortName ?? c.name}
-                  <span className="grid size-7 place-items-center rounded-full bg-surface transition-colors group-hover:bg-ink group-hover:text-white">
+                  <span className="grid size-7 place-items-center rounded-full bg-surface transition-colors group-hover:bg-mint-200">
                     <ArrowUpRight className="size-4" strokeWidth={1.75} />
                   </span>
                 </span>

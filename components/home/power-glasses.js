@@ -12,7 +12,7 @@ const STEPS = [
 
 export default function PowerGlasses() {
   return (
-    <section className="grid overflow-hidden rounded-[20px] border border-line lg:grid-cols-2">
+    <section className="grid overflow-hidden rounded-[20px] bg-mint-100 lg:grid-cols-2">
       <div className="relative aspect-[4/3] bg-surface lg:aspect-auto">
         <Image
           src="/images/products/eg-falcon-black-blue.jpg"
@@ -25,7 +25,7 @@ export default function PowerGlasses() {
 
       <div className="p-6 sm:p-10 lg:p-12">
         <h2 className="text-[24px] font-semibold leading-tight sm:text-[30px]">Power glasses, made to your prescription</h2>
-        <p className="mt-2 text-[15px] text-muted">Ready in {siteConfig.policies.lensReadyDays}, delivered with the frame.</p>
+        <p className="mt-2 text-[15px] text-ink-2">Ready in {siteConfig.policies.lensReadyDays}, delivered with the frame.</p>
 
         <ol className="mt-8 space-y-6">
           {STEPS.map((s, i) => (
@@ -38,10 +38,10 @@ export default function PowerGlasses() {
                 ) : (
                   <ul className="mt-2.5 space-y-2">
                     {powerLensOptions.map((o) => (
-                      <li key={o.slug} className="flex items-center justify-between gap-3 rounded-xl bg-surface px-4 py-2.5 text-[14px]">
+                      <li key={o.slug} className="flex items-center justify-between gap-3 rounded-xl bg-white px-4 py-2.5 text-[14px]">
                         <span>
                           <span className="font-medium">{o.name}</span>
-                          <span className="hidden text-muted sm:inline"> · {o.note}</span>
+                          <span className="hidden text-ink-2 sm:inline"> · {o.note}</span>
                         </span>
                         <span className="font-medium tabular-nums">{formatTaka(o.price)}</span>
                       </li>

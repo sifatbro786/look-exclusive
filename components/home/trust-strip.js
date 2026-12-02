@@ -15,7 +15,7 @@ export default function TrustStrip() {
     <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line lg:grid-cols-4">
       {items.map(({ icon: Icon, title, note }) => (
         <li key={title} className="flex items-center gap-3 bg-white px-4 py-4 sm:px-5">
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-surface">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-mint-200">
             <Icon className="size-[18px]" strokeWidth={1.75} />
           </span>
           <span>
