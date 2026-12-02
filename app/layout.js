@@ -73,10 +73,10 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${archivo.variable} ${plexMono.variable} ${hindSiliguri.variable} ${caveat.variable}`}
     >
-      <body className="flex min-h-dvh flex-col">
+      <body className="flex min-h-dvh flex-col" suppressHydrationWarning>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:bg-mint focus:px-3 focus:py-2 focus:text-ink"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-100 focus:bg-mint focus:px-3 focus:py-2 focus:text-ink"
         >
           Skip to content
         </a>
