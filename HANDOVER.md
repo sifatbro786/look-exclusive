@@ -125,6 +125,11 @@ meta line; phones show memory options.
 - **Trap fixed:** anything `position:absolute` inside a horizontal scroll rail
   needs a positioned ancestor inside the rail (the card `<article>` is `relative`),
   or it escapes the scroller and widens the whole page on mobile (`sr-only` did this).
+- **Trap fixed:** the header uses `backdrop-blur` (backdrop-filter), which makes
+  it the containing block for any `position:fixed` child. The mobile drawer is
+  therefore portalled to `<body>` (`createPortal` in mobile-menu.js). Any future
+  fixed overlay opened from the header (cart drawer, search sheet) must do the same.
+- Horizontal scroll rows (`overflow-x-auto`) also get `overflow-y-hidden`, so they never scroll vertically.
 - **No fake reviews/testimonials.** Only the real FB numbers (98% of 28, 16K) in site-config.
 - **No Unsplash:** this environment cannot reach images.unsplash.com, so no URLs
   were guessed. Accessories show SVG line drawings until real photos arrive.

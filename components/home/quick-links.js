@@ -13,7 +13,7 @@ const LINKS = [
 
 export default function QuickLinks() {
   return (
-    <nav aria-label="Popular" className="no-scrollbar -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+    <nav aria-label="Popular" className="no-scrollbar -mx-4 overflow-x-auto overflow-y-hidden px-4 sm:mx-0 sm:px-0">
       <ul className="flex gap-2 sm:flex-wrap">
         {LINKS.map((l) => (
           <li key={l.href} className="shrink-0">

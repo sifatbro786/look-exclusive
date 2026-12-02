@@ -118,7 +118,7 @@ export default function HeroSlider({ banners }) {
     >
       <div
         ref={track}
-        className={`no-scrollbar flex ${mobileArt ? "aspect-square sm:aspect-[8/3]" : "aspect-[8/3]"} snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-[var(--radius-card)] bg-surface sm:rounded-[20px]`}
+        className={`no-scrollbar flex ${mobileArt ? "aspect-square sm:aspect-[8/3]" : "aspect-[8/3]"} snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-[var(--radius-card)] bg-surface sm:rounded-[20px]`}
       >
         {banners.map((b, i) => (
           <div

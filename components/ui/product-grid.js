@@ -6,7 +6,7 @@ import ProductCard from "@/components/ui/product-card";
  */
 export default function ProductGrid({ products, rail = true }) {
   const layout = rail
-    ? "no-scrollbar -mx-4 grid snap-x snap-mandatory auto-cols-[68%] grid-flow-col gap-3 overflow-x-auto px-4 sm:-mx-6 sm:auto-cols-[40%] sm:px-6 lg:mx-0 lg:grid-flow-row lg:grid-cols-4 lg:gap-x-5 lg:gap-y-9 lg:overflow-visible lg:px-0"
+    ? "no-scrollbar -mx-4 grid snap-x snap-mandatory auto-cols-[68%] grid-flow-col gap-3 overflow-x-auto overflow-y-hidden px-4 sm:-mx-6 sm:auto-cols-[40%] sm:px-6 lg:mx-0 lg:grid-flow-row lg:grid-cols-4 lg:gap-x-5 lg:gap-y-9 lg:overflow-visible lg:px-0"
     : "grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4";
 
   return (

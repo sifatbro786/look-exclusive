@@ -8,7 +8,7 @@ export default function ShopByShape({ shapes }) {
   return (
     <section>
       <SectionTitle title="Shop by frame shape" subtitle="Know what suits your face? Start with the shape." />
-      <ul className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-4 sm:px-0 lg:grid-cols-8">
+      <ul className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto overflow-y-hidden px-4 sm:mx-0 sm:grid sm:grid-cols-4 sm:px-0 lg:grid-cols-8">
         {visible.map((s) => (
           <li key={s.slug} className="w-32 shrink-0 sm:w-auto">
             <Link
