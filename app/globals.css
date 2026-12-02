@@ -1,26 +1,96 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Look Exclusive design tokens.
+
+  Direction: an optician's counter, not a template. Lens cloth paper, ink,
+  and the exact mint from the logo used sparingly as a signal colour. G15 is the
+  bottle green of a classic glass sunglass lens; tortoise is the frame brown.
+  Type is one variable family (Archivo) pushed to its widest setting for
+  display, which echoes the stretched lettering in the logo, plus a mono for
+  the technical bits opticians actually print (52□20 145, SPH, CYL, AXIS).
+*/
+@theme {
+  --color-paper: #f2f0ea;
+  --color-paper-2: #e8e5dc;
+  --color-card: #fbfaf7;
+  --color-ink: #0d0e0e;
+  --color-ink-2: #2a2c2b;
+  --color-muted: #6c6e68;
+  --color-line: #d8d4c8;
+  --color-mint: #a7ffd7;
+  --color-mint-ink: #0e5c46;
+  --color-g15: #1d3a2b;
+  --color-g15-2: #2b4f3c;
+  --color-tortoise: #7b4a22;
+  --color-signal: #d9432a;
+  --color-duo-red: #c8382d;
+  --color-duo-green: #2f7d4b;
+
+  --font-sans: var(--font-archivo), var(--font-bn), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), var(--font-bn), ui-monospace, monospace;
+  --font-hand: var(--font-caveat), cursive;
+
+  --tracking-chart: 0.18em;
+  --ease-lens: cubic-bezier(0.2, 0.7, 0.1, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: "ss01", "tnum";
+  }
+  ::selection {
+    background: var(--color-mint);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Widest Archivo cut, used for display type. */
+  .display {
+    font-stretch: 125%;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 0.92;
+  }
+
+  /* The small letterspaced labels printed on eye charts and frame temples. */
+  .chart-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: var(--tracking-chart);
+    text-transform: uppercase;
+  }
+
+  /* Faint grain so the paper does not read as flat #fff-ish. */
+  .paper-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }
