@@ -261,7 +261,7 @@ export default function ProductView({ product, badges = [], lensOptions = [], fr
           >
             <MessageCircle className="size-5" strokeWidth={1.75} /> Order on WhatsApp
           </a>
-          <WishlistButton id={product.id} name={product.name} labelled className="border border-ink/20 hover:border-ink" />
+          <WishlistButton id={product.id} name={product.name} labelled />
           </div>
         </div>
 

@@ -12,7 +12,7 @@ export default function WishlistButton({ id, name, className = "", labelled = fa
       onClick={() => toggle(id)}
       aria-pressed={on}
       aria-label={on ? `Remove ${name} from wishlist` : `Save ${name} to wishlist`}
-      className={`grid place-items-center rounded-full bg-white/95 text-ink shadow-[0_1px_2px_rgba(0,0,0,0.08)] transition-colors hover:bg-white ${labelled ? "h-12 gap-2 px-5" : "size-9"} ${className}`}
+      className={`items-center justify-center rounded-full text-ink transition-colors ${labelled ? "inline-flex h-12 shrink-0 gap-2 border border-ink/20 bg-white px-6 hover:border-ink" : "grid size-9 bg-white/95 shadow-[0_1px_2px_rgba(0,0,0,0.08)] hover:bg-white"} ${className}`}
     >
       <Heart className={`size-[17px] ${on ? "fill-sale text-sale" : ""}`} strokeWidth={1.75} />
       {labelled && <span className="text-[14.5px] font-medium">{on ? "Saved" : "Save"}</span>}

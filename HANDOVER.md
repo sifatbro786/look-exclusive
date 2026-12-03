@@ -23,8 +23,8 @@ source, not something to copy wholesale.
 | 1.2 | Catalogue: `/shop`, `/shop/[category]`, `/brand/[slug]`, `/offers`, `/search`; URL driven filters (shape, gender, lens, brand, price), sort, pagination | **Done (2026-12-03)** |
 | 1.3 | Product page `/product/[slug]`: gallery per colour, variant picker, power lens + eye power flow, phone specs and warranty, related, JSON-LD. vitest added (42 tests) | **Done (2026-12-03)** |
 | 1.4 | Cart drawer + `/cart`, `/checkout`, `/order/success`, `/track-order`, `/account`, `/wishlist`, `/about`, `/contact`, `/policies/[slug]`, sitemap, robots, canonicals. All money/orders are PREVIEW stand-ins | **Done (2026-12-03)** |
-| 2 | **Next.** Deploy static build to Vercel (private demo link for client, milestone 2) | |
-| 3 | Backend inside Next: Mongoose models, route handlers, pricingService (server decides all money), orders with transactions + stock decrement by variant signature, guest token, dual mode cart + merge, JWT httpOnly cookie auth, SSLCommerz (IPN verified), coupons, flash sale, Nodemailer, OTP option, rate limiting, validation (zod) | |
+| 2 | **Done (2026-12-03).** Deploy static build to Vercel (private demo link for client, milestone 2) | |
+| 3 | **Next.** Backend inside Next: Mongoose models, route handlers, pricingService (server decides all money), orders with transactions + stock decrement by variant signature, guest token, dual mode cart + merge, JWT httpOnly cookie auth, SSLCommerz (IPN verified), coupons, flash sale, Nodemailer, OTP option, rate limiting, validation (zod) | |
 | 4 | Admin at `/admin` (plain grey dashboard style): products/variants/stock, Excel bulk upload, orders + invoice, Steadfast/Pathao, customers, CMS (banners, homepage, FAQ, policies, settings), coupons, reports, staff roles. Meta Pixel + CAPI + catalog feed, GA4 | |
 | 5 | Hostinger KVM 1 VPS: Node 22, PM2, Nginx, Certbot, MongoDB (or Atlas), daily backup, image uploads dir, product upload, phone QA, go live | |
 
@@ -222,6 +222,16 @@ Gotchas learned: Next 16 keeps the previous route mounted (hidden) when navigati
 ### Bangla summary (Phase 1.4)
 Cart drawer (header-er bag e click korle), `/cart`, checkout form (BD phone validation, 64 district, COD), order success, track order (order number + phone dui ta milte hobe), account, wishlist (heart), about, contact, policies, sitemap ar robots ready. Order ekhono browser e save hoy (preview), asol backend Phase 3 e. Delivery charge ekhon ekta mock function theke ashe, server e jawar por oi function bad jabe. Accessories e Unsplash er temporary chhobi boshano, pore real upload dile shudhu `url` bodlabe.
 
-## Next step (Phase 2: Vercel)
+## Phase 2 Vercel (done 2026-12-03)
 
-Already deployed by the owner at https://look-exclusive-front.vercel.app. Next: set `NEXT_PUBLIC_SITE_URL` on Vercel to the real URL (canonical, sitemap, OG use it), redeploy, check on mobile (accessory Unsplash images, cart drawer, checkout), then client review. Then Phase 3 (backend inside Next).
+Live: https://look-exclusive-front.vercel.app with `NEXT_PUBLIC_SITE_URL` set to that URL. Checked on the live site: sitemap lists 60 URLs on the vercel domain, robots.txt blocks cart/checkout/account/order/search/api, product canonical and og:image are correct.
+Redesigned after client-side review: `/contact` (forest channel panel, WhatsApp composer `components/contact/whatsapp-form.js` that opens wa.me with the text, embedded map + directions) and `/account` (forest benefits panel + sign in / create account card with inline field errors, orders card with status chips). Product page Save button fixed (icon and label on one line).
+
+Still to do on the live site (owner): look at accessory Unsplash photos and the map embed on a phone; when the real domain is bought, change `NEXT_PUBLIC_SITE_URL` again and redeploy. Do not put DB / payment / SMTP secrets into `NEXT_PUBLIC_*` variables in Phase 3 (those are public); keep them server-only.
+
+### Bangla summary (Phase 2)
+Site Vercel e live ache ar SITE_URL set howar por sitemap, robots, canonical shob live URL dhorche. Contact page notun kore banano (call/WhatsApp/Messenger/email, WhatsApp e message pathanor form, map), Account page o notun design (benefit panel + sign in card + orders list). Save button thik kora.
+
+## Next step (Phase 3: backend inside Next)
+
+Mongoose models, route handlers, pricingService (server decides all money), orders with stock decrement by variant signature, guest token, JWT httpOnly cookie, SSLCommerz IPN, coupons, flash sale, email, rate limiting, zod validation. Replace the stand-ins listed under Phase 1.4. Before starting: need MongoDB URI (Atlas or VPS) and decision on image upload dir.
