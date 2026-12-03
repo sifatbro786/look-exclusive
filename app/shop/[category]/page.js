@@ -12,7 +12,8 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { category } = await params;
   const c = (await getCategories()).find((x) => x.slug === category);
-  return c ? { title: c.name, description: c.blurb } : {};
+  // Filtered and paged URLs all canonicalise to the plain category page.
+  return c ? { title: c.name, description: c.blurb, alternates: { canonical: `/shop/${c.slug}` } } : {};
 }
 
 async function CategoryCatalogue({ params, searchParams }) {

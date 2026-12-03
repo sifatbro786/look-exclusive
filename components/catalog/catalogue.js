@@ -144,7 +144,7 @@ export default async function Catalogue({
         {searchBox && <SearchForm query={query} />}
 
         {pills === "categories" && (
-          <ul className="no-scrollbar -mx-1 mt-6 flex gap-2 overflow-x-auto overflow-y-hidden px-1 pb-1">
+          <ul className="no-scrollbar -mx-1.5 mt-4 flex gap-2 overflow-x-auto overflow-y-hidden px-1.5 py-1.5">
             {[{ slug: null, name: "All", href: "/shop" }, ...categories.map((c) => ({ slug: c.slug, name: c.shortName ?? c.name, href: `/shop/${c.slug}` }))].map((c) => {
               const on = (c.slug ?? null) === (currentCategory ?? null) && (currentCategory != null || basePath === "/shop");
               return (

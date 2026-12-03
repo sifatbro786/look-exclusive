@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Price from "@/components/ui/price";
 import AccessoryArt from "@/components/ui/accessory-art";
+import WishlistButton from "@/components/ui/wishlist-button";
 
 /**
  * Catalogue card. Takes the view model from lib/catalog/view.js (toCard), never
@@ -47,7 +48,7 @@ export default function ProductCard({ product, flashPrice, sizes = "(min-width:1
             </div>
           )}
 
-          <div className="absolute inset-x-2.5 top-2.5 flex items-start justify-between gap-2">
+          <div className="absolute left-2.5 top-2.5 flex items-start gap-2">
             <ul className="flex flex-wrap gap-1">
               {badges.slice(0, 2).map((b) => (
                 <li key={b} className="rounded-md bg-white px-1.5 py-0.5 text-[11px] font-medium text-ink shadow-[0_1px_2px_rgba(0,0,0,0.06)]">
@@ -55,10 +56,10 @@ export default function ProductCard({ product, flashPrice, sizes = "(min-width:1
                 </li>
               ))}
             </ul>
-            {off > 0 && inStock && (
-              <span className="shrink-0 rounded-md bg-sale px-1.5 py-0.5 text-[11px] font-semibold text-white">-{off}%</span>
-            )}
           </div>
+          {off > 0 && inStock && (
+            <span className="absolute bottom-2.5 left-2.5 rounded-md bg-sale px-1.5 py-0.5 text-[11px] font-semibold text-white">-{off}%</span>
+          )}
           {!inStock && (
             <span className="absolute bottom-2.5 left-2.5 rounded-md bg-ink px-2 py-0.5 text-[11px] font-medium text-white">Sold out</span>
           )}
@@ -85,6 +86,8 @@ export default function ProductCard({ product, flashPrice, sizes = "(min-width:1
           <Price price={shownPrice} compareAtPrice={shownCompare} className="mt-2" />
         </div>
       </Link>
+      {/* Sibling of the link, not a child: a button inside an anchor is invalid and the click would navigate. */}
+      <WishlistButton id={product.id} name={name} className="absolute right-2.5 top-2.5" />
     </article>
   );
 }

@@ -55,9 +55,9 @@ export default function FilterShell({ panel, toolbar, activeCount = 0, children 
               <X className="size-5" strokeWidth={1.75} />
             </button>
           </div>
-          <div className="lg:sticky lg:top-28 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto lg:pr-3 lg:[scrollbar-width:thin]">
-            {panel}
-          </div>
+          {/* No inner scroll or sticky: the sidebar simply flows with the page,
+              so there is never a second scrollbar inside it. */}
+          <div>{panel}</div>
         </div>
       </div>
 

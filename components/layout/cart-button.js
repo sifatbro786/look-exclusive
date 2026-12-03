@@ -1,15 +1,19 @@
 "use client";
 
-import Link from "next/link";
 import { ShoppingBag } from "lucide-react";
 import { useCart } from "@/lib/store/cart-store";
+import { cartUi } from "@/lib/store/cart-ui";
+import CartDrawer from "@/components/cart/cart-drawer";
 
 export default function CartButton() {
   const { count } = useCart();
 
   return (
-    <Link
-      href="/cart"
+    <>
+    {/* A button, not a link: it opens the drawer. /cart stays reachable from inside it. */}
+    <button
+      type="button"
+      onClick={cartUi.open}
       className="relative grid size-10 place-items-center rounded-full text-ink transition-colors hover:bg-surface"
       aria-label={count ? `Cart, ${count} items` : "Cart"}
     >
@@ -19,6 +23,8 @@ export default function CartButton() {
           {count > 9 ? "9+" : count}
         </span>
       )}
-    </Link>
+    </button>
+    <CartDrawer />
+    </>
   );
 }

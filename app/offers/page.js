@@ -5,6 +5,7 @@ import CatalogueSkeleton from "@/components/catalog/catalogue-skeleton";
 export const metadata = {
   title: "Offers",
   description: "Discounted sunglasses, power glasses, phones and accessories at Look Exclusive.",
+  alternates: { canonical: "/offers" },
 };
 
 export default function OffersPage({ searchParams }) {

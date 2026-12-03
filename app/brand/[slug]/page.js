@@ -12,7 +12,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const b = (await getBrands()).find((x) => x.slug === slug);
-  return b ? { title: `${b.name} eyewear and more`, description: `Shop ${b.name} at Look Exclusive, Bashundhara City, Dhaka.` } : {};
+  return b ? { title: `${b.name} eyewear and more`, description: `Shop ${b.name} at Look Exclusive, Bashundhara City, Dhaka.`, alternates: { canonical: `/brand/${b.slug}` } } : {};
 }
 
 async function BrandCatalogue({ params, searchParams }) {

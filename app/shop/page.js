@@ -6,6 +6,7 @@ import { TAGS, parseQuery } from "@/lib/catalog/query";
 export const metadata = {
   title: "Shop all",
   description: "Sunglasses, power glasses, phones and accessories from Look Exclusive. Cash on delivery across Bangladesh.",
+  alternates: { canonical: "/shop" },
 };
 
 // /shop?tag=new and ?tag=bestseller are the homepage "New in" and "Best

@@ -21,9 +21,9 @@ source, not something to copy wholesale.
 |---|---|---|
 | 1.1 | Foundation: tokens, fonts, layout, header/footer, seed data layer, cart store, banner slider, homepage, 404 | **Done (redesigned clean)** |
 | 1.2 | Catalogue: `/shop`, `/shop/[category]`, `/brand/[slug]`, `/offers`, `/search`; URL driven filters (shape, gender, lens, brand, price), sort, pagination | **Done (2026-12-03)** |
-| 1.3 | **Next.** Product page `/product/[slug]`: gallery per colour, variant selector (lib/store/variants.js), power lens flow (lens type + power form / prescription photo), phone specs + warranty block, delivery info, related, reviews empty state, JSON-LD. Add vitest + port `variants.test.js` | |
-| 1.4 | Cart drawer + `/cart`, `/checkout` UI (mock calculate), `/order/success`, `/track-order`, `/account` + `/wishlist` UI, `/about`, `/contact`, `/policies/[slug]`, sitemap, robots, OG | |
-| 2 | Deploy static build to Vercel (private demo link for client, milestone 2) | |
+| 1.3 | Product page `/product/[slug]`: gallery per colour, variant picker, power lens + eye power flow, phone specs and warranty, related, JSON-LD. vitest added (42 tests) | **Done (2026-12-03)** |
+| 1.4 | Cart drawer + `/cart`, `/checkout`, `/order/success`, `/track-order`, `/account`, `/wishlist`, `/about`, `/contact`, `/policies/[slug]`, sitemap, robots, canonicals. All money/orders are PREVIEW stand-ins | **Done (2026-12-03)** |
+| 2 | **Next.** Deploy static build to Vercel (private demo link for client, milestone 2) | |
 | 3 | Backend inside Next: Mongoose models, route handlers, pricingService (server decides all money), orders with transactions + stock decrement by variant signature, guest token, dual mode cart + merge, JWT httpOnly cookie auth, SSLCommerz (IPN verified), coupons, flash sale, Nodemailer, OTP option, rate limiting, validation (zod) | |
 | 4 | Admin at `/admin` (plain grey dashboard style): products/variants/stock, Excel bulk upload, orders + invoice, Steadfast/Pathao, customers, CMS (banners, homepage, FAQ, policies, settings), coupons, reports, staff roles. Meta Pixel + CAPI + catalog feed, GA4 | |
 | 5 | Hostinger KVM 1 VPS: Node 22, PM2, Nginx, Certbot, MongoDB (or Atlas), daily backup, image uploads dir, product upload, phone QA, go live | |
@@ -178,10 +178,50 @@ Known gaps (by design, later phases): product links point to `/product/[slug]` (
 ### Bangla summary (Phase 1.2)
 Ei step e shop-er catalogue pages hoyeche: `/shop`, category page (`/shop/sunglasses`...), brand page, offers ar search. Shob filter (shape, gender, lens, brand, price, warranty), sort ar pagination URL-e thake, tai link share kora jay, back button thik kaj kore, ar JS charao filter chole. Phone-e filter ekta drawer hoye khole. Category/brand page-er scope URL diye bodlano jay na. Data ekhono seed file theke ashe, Phase 3-e MongoDB bosbe, page code bodlabe na.
 
-## Next step (1.3 Product page)
+## Phase 1.3 Product page (done 2026-12-03)
 
-1. `app/product/[slug]/page.js` with `generateStaticParams` over `getAllProductSlugs()`; await params inside `<Suspense>`.
-2. Gallery per colour (`imageGroups`), variant selector built on `lib/store/variants.js` (variant = options array, no `_id`), stock per variant.
-3. Power lens flow (lens type + power form / prescription photo) for `lensEligible` products; phone specs and warranty block; delivery info; related products; reviews empty state; JSON-LD.
-4. Add vitest and port Footpath `variants.test.js`.
-5. Add to cart through `lib/store/cart-store.js` (cart drawer UI itself is 1.4).
+Files: `app/product/[slug]/page.js` (static params, metadata + canonical + OG, breadcrumbs, JSON-LD, related), `components/product/{gallery,variant-picker,power-lens,product-view,product-details,json-ld}.js`, `lib/store/{selection,prescription}.js`, `lib/catalog/{price,seo}.js`, `getRelatedProducts` in `lib/data/catalog.js`, `tests/*.test.js`, `vitest.config.mjs`.
+Also fixed in 1.2: no inner scroll or sticky in the filter sidebar; pill row has padding so the hover border is not clipped.
+
+Decisions and why:
+- Lens is never part of `options` (that is the stock key). It is a separate `lens` object and the cart line gets `extraKey` (`@@lens=clear|r -1.25 ...`) so different lens or power = different line. `cart-store.js` appends `@@extraKey` to the key.
+- `reconcileSelection` moves the other axes to the nearest real variant when a combination does not exist (e.g. phone colour x memory holes). Sold out variants stay selectable and show "Sold out".
+- Prescription upload keeps metadata only plus `photoPending: true`. PHASE 3 MUST upload the file for real.
+- Flash price applies to the whole product: `min(variant.price, flash.price)`. PHASE 3 must drop expired flash prices server side. Client prices are display only.
+- No fake reviews. Only the real Facebook 98% of 28 is shown. WhatsApp order link and mobile sticky add-to-cart bar included.
+- Unknown product slug returns 404. Unknown `/shop/[category]` shows the not-found UI but with status 200 (notFound inside Suspense); fix in 1.4 if SEO matters.
+- Canonical uses the site URL from config/env; set it before Phase 2.
+
+Run `npm install` after pulling (vitest added to devDependencies), then `npm test`. `package-lock.json` was NOT regenerated here.
+Known gaps: colour is not in the URL; cart/checkout routes 404 until 1.4.
+
+### Bangla summary (Phase 1.3)
+Product page ready: colour onujayi photo bodle jay, variant (colour/memory) select korle price ar stock bodlay, je combination nei sheta select korle shobcheye kachher real variant e chole jay. Power glasses e lens type (clear/blue cut/photochromic) ar eye power form ache; power thik na dile cart e add hoy na. Lens alada line hishebe cart e jay, tai stock hisab ulta-palta hoy na. Phone e warranty ar specs block ache. Vitest diye 42 ta test pass kore. Rx photo asholei upload hobe Phase 3 e.
+
+## Phase 1.4 Cart, checkout, account, static pages (done 2026-12-03)
+
+Also in this step: accessory photos are TEMPORARY Unsplash images (`data/seed/products.js`, map `stock`, host allowed in `next.config.mjs`). To replace: put the real image `url` on the product (DB in Phase 3). Real uploads will be written by the Node server to a VPS directory and served by Nginx at `/uploads/...` (Phase 5); the UI only reads `url`, so nothing else changes. Remove the `images.unsplash.com` remotePattern then. Photos not seen rendering in the sandbox (no internet); check them on the live site.
+
+New:
+- Cart: `components/cart/*` (drawer via portal, opened by the header bag button; `/cart`), `lib/store/cart-ui.js`, `lib/use-hydrated.js` (skeleton before localStorage is read).
+- Checkout: `components/checkout/checkout-form.js`, `lib/checkout/{calculate,validate}.js`, `lib/data/locations.js` (64 districts, area is free text until Phase 3 adds upazilas).
+- Orders (preview): `lib/store/orders-store.js` keeps orders in localStorage. `/order/success?o=LE-xxxx`, `/track-order` (order number AND phone must match), `/account` (lists orders on this device; sign in form is UI only).
+- Wishlist: `lib/store/wishlist-store.js`, heart on cards (sibling of the link, not inside it) and product page, `/wishlist`.
+- Pages: `/about`, `/contact`, `/policies/[delivery|returns|warranty|privacy|terms]` (copy in `lib/policies.js`, first draft). `sitemap.js`, `robots.js`, canonical on catalogue pages (filtered URLs point at the plain page).
+- `siteConfig.ordersLive` and `onlinePaymentLive` are false: checkout shows a preview notice and disables "Pay online". Flip them in Phase 3.
+
+PHASE 3 MUST REPLACE (all are stand-ins):
+1. `lib/checkout/calculate.js` -> POST /api/checkout/calculate. The only place with shipping rules; server decides all money. Zone is `district === "Dhaka"` here, server needs real zones.
+2. `lib/store/orders-store.js` -> POST /api/orders, guestAccessToken stored before gateway redirect, tracking endpoint with rate limit.
+3. Account forms -> JWT cookie auth; wishlist -> server wishlist for signed in users; cart -> dual mode + merge.
+4. `/wishlist` passes the whole catalogue to the client; use `GET /api/products?ids=`.
+5. Rx photo upload (from 1.3) and expiry of flash prices.
+
+Gotchas learned: Next 16 keeps the previous route mounted (hidden) when navigating, so Playwright locators must use `:visible`. Cart lines can differ only by lens/power (`extraKey`). Unknown `/product/x`, `/shop/x`, `/brand/x` return status 200 with `noindex` (notFound inside Suspense); only `/policies/x` is a true 404.
+
+### Bangla summary (Phase 1.4)
+Cart drawer (header-er bag e click korle), `/cart`, checkout form (BD phone validation, 64 district, COD), order success, track order (order number + phone dui ta milte hobe), account, wishlist (heart), about, contact, policies, sitemap ar robots ready. Order ekhono browser e save hoy (preview), asol backend Phase 3 e. Delivery charge ekhon ekta mock function theke ashe, server e jawar por oi function bad jabe. Accessories e Unsplash er temporary chhobi boshano, pore real upload dile shudhu `url` bodlabe.
+
+## Next step (Phase 2: Vercel)
+
+Already deployed by the owner at https://look-exclusive-front.vercel.app. Next: set `NEXT_PUBLIC_SITE_URL` on Vercel to the real URL (canonical, sitemap, OG use it), redeploy, check on mobile (accessory Unsplash images, cart drawer, checkout), then client review. Then Phase 3 (backend inside Next).

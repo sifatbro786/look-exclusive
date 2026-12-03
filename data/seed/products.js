@@ -537,8 +537,19 @@ const phones = [
   }),
 ];
 
-// No photos yet for accessories. The UI renders a drawn placeholder until the
-// client uploads real ones; do not swap in stock photos of other brands.
+// TEMPORARY stock photos (Unsplash licence, free to use) so the accessories do
+// not look empty in the demo. They are related objects, not the client's items.
+// Swap by editing `stock` below, or later by the product's image url in the DB.
+// Real uploads will be saved on the VPS and served from /uploads/... (Phase 5);
+// nothing else in the UI changes, it only reads `url`.
+const unsplash = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=75`;
+const stock = {
+  "le-ac-001": { id: "photo-1664457225218-b2ac27fa73df", credit: "Mike Winkler" },
+  "le-ac-002": { id: "photo-1619459072761-496c0812331b", credit: "Marcus Urbenz" },
+  "le-ac-003": { id: "photo-1756902368926-eb9e5e9d2a69", credit: "Invisible" },
+  "le-ac-004": { id: "photo-1630659115277-c17c05440e01", credit: "Adrian Regeci" },
+  "le-ac-005": { id: "photo-1476846764689-14e2b6b2f133", credit: "Larm Rmah" },
+};
 const accessories = [
   { id: "le-ac-001", slug: "25w-usb-c-fast-charger", name: "25W USB C Fast Charger", art: "charger", price: 990, compareAtPrice: 1290, compatibleWith: "Samsung, Android, iPhone 15 and later" },
   { id: "le-ac-002", slug: "usb-c-to-c-cable-1m", name: "USB C to C Cable, 1 m", art: "cable", price: 450, compareAtPrice: null, compatibleWith: "Any USB C phone or charger" },
@@ -551,7 +562,7 @@ const accessories = [
   category: "accessories",
   variantOptions: [],
   variants: [{ options: [], sku: `AC00${i + 1}`, price: a.price, compareAtPrice: a.compareAtPrice, stock: 15 }],
-  imageGroups: [],
+  imageGroups: [{ key: "default", images: [{ url: unsplash(stock[a.id].id), alt: a.name, credit: `${stock[a.id].credit} on Unsplash`, placeholder: true }] }],
   attributes: {},
   tags: i === 0 ? ["bestseller"] : [],
   shortDescription: `Compatible with: ${a.compatibleWith}.`,
