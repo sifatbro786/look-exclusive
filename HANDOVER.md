@@ -20,8 +20,8 @@ source, not something to copy wholesale.
 | Phase | What | Status |
 |---|---|---|
 | 1.1 | Foundation: tokens, fonts, layout, header/footer, seed data layer, cart store, banner slider, homepage, 404 | **Done (redesigned clean)** |
-| 1.2 | Catalogue: `/shop`, `/shop/[category]`, `/brand/[slug]`, `/offers`, `/search`; URL driven filters (shape, gender, lens, brand, price), sort, pagination | Next |
-| 1.3 | Product page `/product/[slug]`: gallery per colour, variant selector (lib/store/variants.js), power lens flow (lens type + power form / prescription photo), phone specs + warranty block, delivery info, related, reviews empty state, JSON-LD. Add vitest + port `variants.test.js` | |
+| 1.2 | Catalogue: `/shop`, `/shop/[category]`, `/brand/[slug]`, `/offers`, `/search`; URL driven filters (shape, gender, lens, brand, price), sort, pagination | **Done (2026-12-03)** |
+| 1.3 | **Next.** Product page `/product/[slug]`: gallery per colour, variant selector (lib/store/variants.js), power lens flow (lens type + power form / prescription photo), phone specs + warranty block, delivery info, related, reviews empty state, JSON-LD. Add vitest + port `variants.test.js` | |
 | 1.4 | Cart drawer + `/cart`, `/checkout` UI (mock calculate), `/order/success`, `/track-order`, `/account` + `/wishlist` UI, `/about`, `/contact`, `/policies/[slug]`, sitemap, robots, OG | |
 | 2 | Deploy static build to Vercel (private demo link for client, milestone 2) | |
 | 3 | Backend inside Next: Mongoose models, route handlers, pricingService (server decides all money), orders with transactions + stock decrement by variant signature, guest token, dual mode cart + merge, JWT httpOnly cookie auth, SSLCommerz (IPN verified), coupons, flash sale, Nodemailer, OTP option, rate limiting, validation (zod) | |
@@ -147,9 +147,41 @@ domain. All products, prices, specs and stock are demo data.
 
 ---
 
-## Next step (1.2 Catalogue)
+## Phase 1.2 Catalogue (done 2026-12-03)
 
-1. `app/shop/page.js` and `app/shop/[category]/page.js` (generateStaticParams over categories).
-2. Filters in URL (`?shape=&gender=&lens=&brand=&min=&max=&sort=&page=`), the URL is the source of truth (Footpath rule). Server reads searchParams inside Suspense, client filter sidebar/drawer pushes URL.
-3. Extend `getProducts` with brand list facets, price range, multi value filters; `/offers` = items with compareAtPrice or flashSale; `/search` page.
-4. Mobile filter sheet, sort select, pagination, empty state.
+Routes: `/shop` (also `?tag=new|bestseller`), `/shop/[category]`, `/brand/[slug]`, `/offers`, `/search` (noindex).
+All five render one server component, `components/catalog/catalogue.js`.
+
+```
+lib/catalog/query.js         parseQuery / hrefFor / toggleHref / queryPairs (pure, whitelists every URL value)
+lib/data/catalog.js          getProducts (multi-value filters, min/max, sort incl. discount), getFacets (counts), getBrands now has count
+components/catalog/
+  catalogue.js               header, pills, chips, toolbar, grid, empty state (server)
+  filter-panel.js            facet sidebar: links + one GET form for price (server, works without JS)
+  filter-shell.js            client: phone drawer open/close only, panel is a slot (one copy in DOM)
+  sort-select.js             client: native select, option value = finished URL
+  pagination.js, catalogue-skeleton.js
+```
+
+Decisions and why:
+- **URL is the state.** Query keys: `category brand shape gender lens warranty` (comma lists, OR inside a key, AND across keys), `tag q min max sort page`. Every control is a `<Link scroll={false}>` or a GET form. Invalid values are dropped, `min>max` is swapped, page is clamped, `q` is trimmed to 60 chars and only used for substring matching (no regex).
+- **Route scope is not URL state.** `fixed` (`{category}`, `{brand}`, `{onSale}`) is merged over the URL and never written to it, so `/shop/sunglasses?category=phones` still shows sunglasses and that facet is hidden.
+- **Facet counts** ignore their own selection (so you can see what switching would give). Zero-count options are hidden unless selected. Shape/lens/gender groups disappear on phone pages by themselves because their counts are 0.
+- **Gender filter** matches unisex frames too. Price filter and price sort use the effective price (flash price beats list price).
+- **Offers** = list price above price, or has a flash sale. Cards from `getProducts` carry `flashPrice`; the countdown is not shown in lists, so Phase 3 must drop expired flash prices server side.
+- **Cache Components:** `searchParams` and `params` are awaited inside `<Suspense>` (skeleton fallback). `generateStaticParams` covers categories and brands; unknown slugs return a real 404.
+- Filter drawer is below `lg`, sticky sidebar from `lg`. Grid is 3 columns beside the sidebar.
+- Verified with `next build` plus Playwright (filters, tampered URLs, sort, price form, pagination, 404s, empty state, phone drawer, no horizontal overflow at 390px).
+
+Known gaps (by design, later phases): product links point to `/product/[slug]` (404 until 1.3); header search icon links to `/search` but there is no header search box yet; canonical/noindex for filtered URLs and sitemap come in 1.4.
+
+### Bangla summary (Phase 1.2)
+Ei step e shop-er catalogue pages hoyeche: `/shop`, category page (`/shop/sunglasses`...), brand page, offers ar search. Shob filter (shape, gender, lens, brand, price, warranty), sort ar pagination URL-e thake, tai link share kora jay, back button thik kaj kore, ar JS charao filter chole. Phone-e filter ekta drawer hoye khole. Category/brand page-er scope URL diye bodlano jay na. Data ekhono seed file theke ashe, Phase 3-e MongoDB bosbe, page code bodlabe na.
+
+## Next step (1.3 Product page)
+
+1. `app/product/[slug]/page.js` with `generateStaticParams` over `getAllProductSlugs()`; await params inside `<Suspense>`.
+2. Gallery per colour (`imageGroups`), variant selector built on `lib/store/variants.js` (variant = options array, no `_id`), stock per variant.
+3. Power lens flow (lens type + power form / prescription photo) for `lensEligible` products; phone specs and warranty block; delivery info; related products; reviews empty state; JSON-LD.
+4. Add vitest and port Footpath `variants.test.js`.
+5. Add to cart through `lib/store/cart-store.js` (cart drawer UI itself is 1.4).

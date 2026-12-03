@@ -12,7 +12,7 @@ const STEPS = [
 
 export default function PowerGlasses() {
   return (
-    <section className="grid overflow-hidden rounded-[20px] bg-mint-100 lg:grid-cols-2">
+    <section className="grid overflow-hidden rounded-[var(--radius-panel)] bg-mint-100 lg:grid-cols-2">
       <div className="relative aspect-[4/3] bg-surface lg:aspect-auto">
         <Image
           src="/images/products/eg-falcon-black-blue.jpg"
@@ -24,8 +24,8 @@ export default function PowerGlasses() {
       </div>
 
       <div className="p-6 sm:p-10 lg:p-12">
-        <h2 className="text-[24px] font-semibold leading-tight sm:text-[30px]">Power glasses, made to your prescription</h2>
-        <p className="mt-2 text-[15px] text-ink-2">Ready in {siteConfig.policies.lensReadyDays}, delivered with the frame.</p>
+        <h2 className="text-[30px] font-semibold leading-[1.1] sm:text-[42px]">Power glasses, made to your prescription</h2>
+        <p className="mt-2 text-[16px] text-ink-2">Ready in {siteConfig.policies.lensReadyDays}, delivered with the frame.</p>
 
         <ol className="mt-8 space-y-6">
           {STEPS.map((s, i) => (
@@ -34,11 +34,11 @@ export default function PowerGlasses() {
               <div className="min-w-0 flex-1">
                 <h3 className="text-[16px] font-medium">{s.title}</h3>
                 {s.text ? (
-                  <p className="mt-1 text-[14.5px] leading-relaxed text-ink-2">{s.text}</p>
+                  <p className="mt-1 text-[15.5px] leading-relaxed text-ink-2">{s.text}</p>
                 ) : (
                   <ul className="mt-2.5 space-y-2">
                     {powerLensOptions.map((o) => (
-                      <li key={o.slug} className="flex items-center justify-between gap-3 rounded-xl bg-white px-4 py-2.5 text-[14px]">
+                      <li key={o.slug} className="flex items-center justify-between gap-3 rounded-xl bg-white px-4 py-2.5 text-[15px]">
                         <span>
                           <span className="font-medium">{o.name}</span>
                           <span className="hidden text-ink-2 sm:inline"> · {o.note}</span>
@@ -55,7 +55,7 @@ export default function PowerGlasses() {
 
         <Link
           href="/shop/power-glasses"
-          className="mt-8 inline-flex rounded-full bg-ink px-6 py-3 text-[14.5px] font-medium text-white transition-colors hover:bg-brand"
+          className="mt-8 inline-flex rounded-full bg-ink px-6 py-3 text-[15.5px] font-medium text-white transition-colors hover:bg-brand"
         >
           Browse power frames
         </Link>

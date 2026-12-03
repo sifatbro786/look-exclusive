@@ -5,7 +5,7 @@ export default function Price({ price, compareAtPrice, className = "", size = "b
   const big = size === "lg";
   return (
     <p className={`flex items-baseline gap-2 ${className}`}>
-      <span className={`${big ? "text-2xl" : "text-[15px]"} font-semibold tabular-nums`}>{formatTaka(price)}</span>
+      <span className={`${big ? "text-2xl" : "text-[16px]"} font-semibold tabular-nums`}>{formatTaka(price)}</span>
       {compareAtPrice > price && (
         <s className={`${big ? "text-base" : "text-[13px]"} text-muted tabular-nums`}>
           <span className="sr-only">Was </span>

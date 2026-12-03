@@ -64,9 +64,9 @@ export default function ProductCard({ product, flashPrice, sizes = "(min-width:1
           )}
         </div>
 
-        <div className="px-0.5 pt-3">
+        <div className="px-0.5 pt-4">
           <div className="flex items-center justify-between gap-2">
-            <p className="truncate text-[12.5px] text-muted">{brandName}</p>
+            <p className="truncate text-[13.5px] text-muted">{brandName}</p>
             {swatches.length > 1 && (
               <ul className="flex shrink-0 items-center gap-1" aria-label={`${swatches.length} colours`}>
                 {swatches.slice(0, 4).map((s) => (
@@ -80,9 +80,9 @@ export default function ProductCard({ product, flashPrice, sizes = "(min-width:1
               </ul>
             )}
           </div>
-          <h3 className="mt-0.5 line-clamp-1 text-[15px] font-medium">{name}</h3>
-          {meta && <p className="mt-0.5 truncate text-[12.5px] text-muted">{meta}</p>}
-          <Price price={shownPrice} compareAtPrice={shownCompare} className="mt-1.5" />
+          <h3 className="mt-0.5 line-clamp-1 text-[16px] font-medium">{name}</h3>
+          {meta && <p className="mt-0.5 truncate text-[13.5px] text-muted">{meta}</p>}
+          <Price price={shownPrice} compareAtPrice={shownCompare} className="mt-2" />
         </div>
       </Link>
     </article>

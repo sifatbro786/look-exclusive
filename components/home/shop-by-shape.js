@@ -13,10 +13,10 @@ export default function ShopByShape({ shapes }) {
           <li key={s.slug} className="w-32 shrink-0 sm:w-auto">
             <Link
               href={`/shop?shape=${s.slug}`}
-              className="group flex flex-col items-center gap-2 rounded-[var(--radius-card)] border border-line px-2 pb-4 pt-5 transition-colors hover:border-ink"
+              className="group flex flex-col items-center gap-2 rounded-[var(--radius-card)] border border-line px-2 pb-5 pt-7 transition-colors hover:border-ink"
             >
-              <FrameShapeIcon shape={s.slug} className="h-9 w-auto text-ink-2 transition-colors group-hover:text-ink" />
-              <span className="text-[14px] font-medium">{s.name}</span>
+              <FrameShapeIcon shape={s.slug} className="h-12 w-auto text-ink-2 transition-colors group-hover:text-ink" />
+              <span className="text-[15px] font-medium">{s.name}</span>
             </Link>
           </li>
         ))}

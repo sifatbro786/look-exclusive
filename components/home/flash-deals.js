@@ -19,7 +19,7 @@ export default function FlashDeals({ deals }) {
   const endsAt = deals.map((d) => d.endsAt).sort()[0];
 
   return (
-    <section className="rounded-[20px] bg-surface p-4 sm:p-6 lg:p-8">
+    <section className="rounded-[var(--radius-panel)] bg-surface p-4 sm:p-6 lg:p-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <span className="grid size-10 place-items-center rounded-full bg-sale text-white">
@@ -27,11 +27,11 @@ export default function FlashDeals({ deals }) {
           </span>
           <div>
             <h2 className="text-[22px] font-semibold leading-tight sm:text-[26px]">Flash sale</h2>
-            <p className="text-[14px] text-muted">Limited stock at these prices</p>
+            <p className="text-[15px] text-muted">Limited stock at these prices</p>
           </div>
         </div>
         <div className="flex items-center gap-3">
-          <span className="hidden text-[14px] text-muted sm:inline">Ends in</span>
+          <span className="hidden text-[15px] text-muted sm:inline">Ends in</span>
           <Countdown endsAt={endsAt} onExpire={onExpire} />
         </div>
       </div>

@@ -9,8 +9,8 @@ const PAYMENTS = ["Cash on delivery", "bKash", "Nagad", "Rocket", "Visa", "Maste
 function Column({ title, children }) {
   return (
     <div>
-      <h2 className="mb-4 text-[14px] font-semibold text-white">{title}</h2>
-      <ul className="space-y-2.5 text-[14px] text-white/65">{children}</ul>
+      <h2 className="mb-4 text-[15px] font-semibold text-white">{title}</h2>
+      <ul className="space-y-2.5 text-[15px] text-white/65">{children}</ul>
     </div>
   );
 }
@@ -19,12 +19,12 @@ export default function SiteFooter() {
   const { contact, showroom } = siteConfig;
 
   return (
-    <footer className="mt-20 bg-ink text-white">
-      <div className="mx-auto max-w-[1320px] px-4 pb-8 pt-14 sm:px-6">
+    <footer className="mt-32 bg-forest text-white">
+      <div className="mx-auto max-w-[1520px] px-4 pb-8 pt-20 sm:px-8 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Image src="/images/brand/logo-on-dark.png" alt={siteConfig.name} width={720} height={353} className="h-14 w-auto" />
-            <p className="mt-5 max-w-xs text-[14px] leading-relaxed text-white/60">
+            <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-white/60">
               Sunglasses, power glasses, phones and accessories. Visit our showroom at {showroom.mall} or order online.
             </p>
           </div>

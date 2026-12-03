@@ -27,7 +27,7 @@ export default async function HomePage() {
   ]);
 
   return (
-    <div className="mx-auto max-w-[1320px] space-y-14 px-4 pt-4 sm:space-y-20 sm:px-6 sm:pt-6">
+    <div className="mx-auto max-w-[1520px] space-y-20 px-4 pt-4 sm:space-y-32 sm:px-8 sm:pt-6 lg:px-10">
       <h1 className="sr-only">Look Exclusive: sunglasses, power glasses, phones and accessories in Dhaka</h1>
 
       <div className="space-y-5">

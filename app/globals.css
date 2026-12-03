@@ -10,28 +10,38 @@
   not from decoration.
 */
 @theme {
-  --color-surface: #f4f4f1;
-  --color-surface-2: #e9e9e4;
-  --color-ink: #121313;
-  --color-ink-2: #3c3e3d;
-  --color-muted: #737570;
-  --color-line: #e5e5e0;
+  /* Warm ivory page, sand behind product photos, green-black ink. */
+  --color-paper: #faf8f3;
+  --color-surface: #f0eadf;
+  --color-surface-2: #e3dccd;
+  --color-ink: #11201a;
+  --color-ink-2: #36443d;
+  --color-muted: #727a72;
+  --color-line: #e4ddcf;
   /*
-    Mint family. #a7ffd7 is the exact logo colour but it is neon at panel
-    size, so large areas use desaturated tints of the same hue instead.
-    - mint     : logo colour, tiny accents only (dots, selection)
-    - mint-200 : bars, chips, icon circles
-    - mint-100 : large panels
+    Green family, built from the logo mint (#a7ffd7). The neon mint is for
+    selection and tiny dots only. Big areas use the deep forest and soft sage
+    so the page reads as a boutique, not a tech landing page.
+    - forest   : dark panels (trust band, announcement bar)
+    - brand    : text and fills on light backgrounds
+    - mint-200 : chips, icon wells, hover fills (sage)
+    - mint-100 : large light panels
+    - brass    : one warm metal accent for icons and thin rules on forest
   */
   --color-mint: #a7ffd7;
-  --color-mint-200: #cfeee0;
-  --color-mint-100: #e8f5ef;
-  --color-brand: #0e5c46; /* logo mint darkened for text and fills on white */
-  --color-sale: #d43f2a;
+  --color-mint-200: #dce9df;
+  --color-mint-100: #e9f0e5;
+  --color-forest: #0d3a2d;
+  --color-forest-2: #14503e;
+  --color-brand: #0f4a38;
+  --color-brass: #c9a468;
+  --color-ivory: #f6f1e6;
+  --color-sale: #c8402b;
 
   --font-sans: var(--font-onest), var(--font-bn), ui-sans-serif, system-ui, sans-serif;
 
-  --radius-card: 14px;
+  --radius-card: 18px;
+  --radius-panel: 28px;
   --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
@@ -40,7 +50,7 @@
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply bg-white text-ink font-sans antialiased;
+    @apply bg-paper text-ink font-sans antialiased;
   }
   h1,
   h2,

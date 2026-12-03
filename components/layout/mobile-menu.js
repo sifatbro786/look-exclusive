@@ -72,7 +72,7 @@ export default function MobileMenu({ items }) {
               }`}
             >
               <div className="flex h-16 items-center justify-between border-b border-line px-4">
-                <span className="text-[15px] font-semibold">Menu</span>
+                <span className="text-[16px] font-semibold">Menu</span>
                 <button type="button" onClick={close} className="grid size-10 place-items-center rounded-full hover:bg-surface" aria-label="Close menu" tabIndex={tab}>
                   <X className="size-5" strokeWidth={1.75} />
                 </button>
@@ -94,7 +94,7 @@ export default function MobileMenu({ items }) {
                     </li>
                   ))}
                 </ul>
-                <ul className="mt-3 border-t border-line px-3 pt-4 text-[14.5px] text-ink-2">
+                <ul className="mt-3 border-t border-line px-3 pt-4 text-[15.5px] text-ink-2">
                   {[
                     ["/account", "My account"],
                     ["/wishlist", "Wishlist"],

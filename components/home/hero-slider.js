@@ -26,7 +26,7 @@ function ImageSlide({ banner, first, mobileArt }) {
         alt={banner.alt}
         fill
         preload={first && !mobileArt}
-        sizes="(min-width:1320px) 1272px, 100vw"
+        sizes="(min-width:1520px) 1440px, 100vw"
         className={`object-cover ${mobileArt ? "hidden sm:block" : ""}`}
       />
     </Link>
@@ -41,8 +41,8 @@ function SplitSlide({ banner, first }) {
       <div className="flex flex-col justify-center px-5 sm:px-12 lg:px-16">
         {banner.kicker && <p className="text-[11px] font-medium text-ink-2 sm:text-[13px]">{banner.kicker}</p>}
         <h2 className="mt-1 text-[clamp(1.05rem,3.6vw,3rem)] font-semibold leading-[1.08] sm:mt-2">{banner.title}</h2>
-        {banner.subtitle && <p className="mt-3 hidden text-[15px] text-ink-2 sm:block lg:text-base">{banner.subtitle}</p>}
-        <span className="mt-3 inline-flex w-fit items-center rounded-full bg-ink px-3.5 py-1.5 text-[12px] font-medium text-white transition-colors group-hover:bg-brand sm:mt-6 sm:px-5 sm:py-2.5 sm:text-[14px]">
+        {banner.subtitle && <p className="mt-3 hidden text-[16px] text-ink-2 sm:block lg:text-base">{banner.subtitle}</p>}
+        <span className="mt-3 inline-flex w-fit items-center rounded-full bg-ink px-3.5 py-1.5 text-[12px] font-medium text-white transition-colors group-hover:bg-brand sm:mt-6 sm:px-5 sm:py-2.5 sm:text-[15px]">
           {banner.cta}
         </span>
       </div>
@@ -118,7 +118,7 @@ export default function HeroSlider({ banners }) {
     >
       <div
         ref={track}
-        className={`no-scrollbar flex ${mobileArt ? "aspect-square sm:aspect-[8/3]" : "aspect-[8/3]"} snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-[var(--radius-card)] bg-surface sm:rounded-[20px]`}
+        className={`no-scrollbar flex ${mobileArt ? "aspect-square sm:aspect-[8/3]" : "aspect-[8/3]"} snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-[var(--radius-card)] bg-surface sm:rounded-[var(--radius-panel)]`}
       >
         {banners.map((b, i) => (
           <div

@@ -15,9 +15,9 @@ export default function ProductTabs({ title, tabs }) {
 
   return (
     <section>
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+      <div className="mb-9 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
         <div>
-          <h2 className="text-[24px] font-semibold leading-tight sm:text-[28px]">{title}</h2>
+          <h2 className="text-[28px] font-semibold leading-[1.1] sm:text-[40px]">{title}</h2>
           <div role="tablist" aria-label={title} className="mt-3 flex gap-5">
             {tabs.map((t) => (
               <button
@@ -26,7 +26,7 @@ export default function ProductTabs({ title, tabs }) {
                 role="tab"
                 aria-selected={t.key === current.key}
                 onClick={() => setActive(t.key)}
-                className={`relative pb-1.5 text-[15px] transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:rounded-full after:transition-colors ${
+                className={`relative pb-1.5 text-[16px] transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:rounded-full after:transition-colors ${
                   t.key === current.key ? "font-medium text-ink after:bg-ink" : "text-muted after:bg-transparent hover:text-ink"
                 }`}
               >
@@ -35,7 +35,7 @@ export default function ProductTabs({ title, tabs }) {
             ))}
           </div>
         </div>
-        <Link href={current.href} className="group flex items-center gap-0.5 text-[14.5px] font-medium text-ink-2 hover:text-ink">
+        <Link href={current.href} className="group flex items-center gap-0.5 text-[15.5px] font-medium text-ink-2 hover:text-ink">
           View all
           <ChevronRight className="size-4 transition-transform group-hover:translate-x-0.5" strokeWidth={2} />
         </Link>

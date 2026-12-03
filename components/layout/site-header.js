@@ -11,8 +11,8 @@ const iconLink = "grid size-10 place-items-center rounded-full text-ink transiti
 
 export default function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
-      <div className="mx-auto flex h-16 max-w-[1320px] items-center gap-2 px-3 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
+      <div className="mx-auto flex h-[76px] max-w-[1520px] items-center gap-2 px-3 sm:px-8 lg:px-10">
         <MobileMenu items={mainNav} />
 
         <Link href="/" className="mr-auto shrink-0 lg:mr-10" aria-label={`${siteConfig.name} home`}>
@@ -22,7 +22,7 @@ export default function SiteHeader() {
             width={720}
             height={353}
             preload
-            className="h-9 w-auto"
+            className="h-11 w-auto"
           />
         </Link>
 

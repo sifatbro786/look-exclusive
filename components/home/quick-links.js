@@ -19,7 +19,7 @@ export default function QuickLinks() {
           <li key={l.href} className="shrink-0">
             <Link
               href={l.href}
-              className="block rounded-full border border-line px-4 py-2 text-[14px] text-ink-2 transition-colors hover:border-ink hover:text-ink"
+              className="block rounded-full border border-line px-4 py-2 text-[15px] text-ink-2 transition-colors hover:border-ink hover:text-ink"
             >
               {l.label}
             </Link>
