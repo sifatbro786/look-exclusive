@@ -1,16 +1,17 @@
 import Link from "next/link";
 import Image from "next/image";
 import { formatTaka } from "@/lib/format";
-import { powerLensOptions } from "@/data/seed/taxonomy";
-import { siteConfig } from "@/lib/site-config";
+import { getLensCatalogue } from "@/lib/data/catalog";
+import { brandsFor } from "@/lib/lens/pricing";
 
 const STEPS = [
   { title: "Choose a frame", text: "Every power glasses frame on the site can take your lens." },
-  { title: "Pick a lens type", text: null },
+  { title: "Pick your lens", text: null },
   { title: "Send your eye power", text: "Type it in, or upload a photo of your prescription. We call to confirm before making the lens." },
 ];
 
-export default function PowerGlasses() {
+export default async function PowerGlasses() {
+  const brands = brandsFor(await getLensCatalogue(), "single-vision");
   return (
     <section className="grid overflow-hidden rounded-[var(--radius-panel)] bg-mint-100 lg:grid-cols-2">
       <div className="relative aspect-[4/3] bg-surface lg:aspect-auto">
@@ -25,7 +26,7 @@ export default function PowerGlasses() {
 
       <div className="p-6 sm:p-10 lg:p-12">
         <h2 className="text-[30px] font-semibold leading-[1.1] sm:text-[42px]">Power glasses, made to your prescription</h2>
-        <p className="mt-2 text-[16px] text-ink-2">Ready in {siteConfig.policies.lensReadyDays}, delivered with the frame.</p>
+        <p className="mt-2 text-[16px] text-ink-2">We fit the lens in our shop and deliver the finished glasses.</p>
 
         <ol className="mt-8 space-y-6">
           {STEPS.map((s, i) => (
@@ -37,13 +38,13 @@ export default function PowerGlasses() {
                   <p className="mt-1 text-[15.5px] leading-relaxed text-ink-2">{s.text}</p>
                 ) : (
                   <ul className="mt-2.5 space-y-2">
-                    {powerLensOptions.map((o) => (
-                      <li key={o.slug} className="flex items-center justify-between gap-3 rounded-xl bg-white px-4 py-2.5 text-[15px]">
+                    {brands.map((b) => (
+                      <li key={b.slug} className="flex items-center justify-between gap-3 rounded-xl bg-white px-4 py-2.5 text-[15px]">
                         <span>
-                          <span className="font-medium">{o.name}</span>
-                          <span className="hidden text-ink-2 sm:inline"> · {o.note}</span>
+                          <span className="font-medium">{b.name}</span>
+                          <span className="block text-[14px] text-ink-2">{b.note}</span>
                         </span>
-                        <span className="font-medium tabular-nums">{formatTaka(o.price)}</span>
+                        <span className="shrink-0 font-medium tabular-nums">from {formatTaka(b.from)}</span>
                       </li>
                     ))}
                   </ul>

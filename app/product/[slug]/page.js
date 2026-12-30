@@ -7,8 +7,7 @@ import ProductDetails from "@/components/product/product-details";
 import JsonLd from "@/components/product/json-ld";
 import SectionTitle from "@/components/ui/section-title";
 import ProductGrid from "@/components/ui/product-grid";
-import { getAllProductSlugs, getCategories, getProductBySlug, getRelatedProducts } from "@/lib/data/catalog";
-import { powerLensOptions } from "@/data/seed/taxonomy";
+import { getAllProductSlugs, getCategories, getLensCatalogue, getProductBySlug, getRelatedProducts } from "@/lib/data/catalog";
 import { breadcrumbJsonLd, productJsonLd } from "@/lib/catalog/seo";
 
 export async function generateStaticParams() {
@@ -44,7 +43,11 @@ async function ProductContent({ params }) {
   const product = await getProductBySlug(slug);
   if (!product) notFound();
 
-  const [related, categories] = await Promise.all([getRelatedProducts(slug, 4), getCategories()]);
+  const [related, categories, lensCatalogue] = await Promise.all([
+    getRelatedProducts(slug, 4),
+    getCategories(),
+    product.lensEligible ? getLensCatalogue() : null,
+  ]);
   const category = categories.find((c) => c.slug === product.category);
   const crumbs = [
     { name: "Shop", path: "/shop" },
@@ -78,7 +81,7 @@ async function ProductContent({ params }) {
       <ProductView
         product={product}
         badges={badgesFor(product)}
-        lensOptions={product.lensEligible ? powerLensOptions : []}
+        lensCatalogue={lensCatalogue}
         frameOnlyNote="The frame with plain display lenses, no power."
       />
 

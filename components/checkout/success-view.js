@@ -25,6 +25,7 @@ export default function SuccessView() {
       </div>
     );
   }
+  const hasLens = order.items.some((i) => i.lens);
   return (
     <div className="space-y-10">
       <div className="flex items-start gap-4">
@@ -33,7 +34,7 @@ export default function SuccessView() {
           <h1 className="text-[30px] font-semibold leading-tight sm:text-[40px]">Thank you, {order.customer.name.split(" ")[0]}</h1>
           <p className="mt-2 text-[16px] text-ink-2">
             Order <span className="font-semibold text-ink">{order.number}</span> is in. We will call {order.customer.phone} to confirm
-            {order.items.some((i) => i.lens) ? " your lens power" : " it"}, then deliver in{" "}
+            {hasLens ? " your lens power, then make your glasses. Once they are ready, delivery takes" : " it, then deliver in"}{" "}
             {order.customer.district === "Dhaka" ? siteConfig.policies.insideDhakaDays : siteConfig.policies.outsideDhakaDays}.
           </p>
           {!siteConfig.ordersLive && <p className="mt-2 text-[14px] text-muted">Preview mode: this order is stored on this device only.</p>}

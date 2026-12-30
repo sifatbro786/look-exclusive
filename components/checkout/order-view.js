@@ -35,6 +35,7 @@ export default function OrderView({ order }) {
                 <div className="min-w-0 flex-1">
                   <p className="text-[15.5px] font-medium">{i.name}</p>
                   <p className="text-[13.5px] text-muted">{[d.options, d.lens, d.rx].filter(Boolean).join(" · ")}</p>
+                  {d.priceNote && <p className="mt-0.5 text-[13.5px] text-ink-2">{d.priceNote}</p>}
                   <p className="mt-1 text-[13.5px] text-muted">Qty {i.qty}</p>
                 </div>
                 <p className="text-[15.5px] font-semibold tabular-nums">{formatTaka(i.unitPrice * i.qty)}</p>

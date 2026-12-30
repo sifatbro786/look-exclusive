@@ -68,10 +68,4 @@ export const lensTypes = {
   "blue-cut": { name: "Blue cut", note: "Filters screen blue light" },
 };
 
-// Lens upgrades offered on power glasses. Prices are display copy for Phase 1;
-// the server prices them in Phase 3.
-export const powerLensOptions = [
-  { slug: "clear", name: "Clear lens", price: 800, note: "Anti glare coated" },
-  { slug: "blue-cut", name: "Blue cut", price: 1400, note: "For long screen hours" },
-  { slug: "photochromic", name: "Photochromic", price: 2200, note: "Darkens in sunlight" },
-];
+// Power lenses (types, brands, packages, price by power) live in ./lenses.js.

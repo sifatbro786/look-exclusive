@@ -189,6 +189,7 @@ export default function CheckoutForm() {
                 <div className="min-w-0 flex-1">
                   <p className="line-clamp-2 text-[14.5px] font-medium leading-snug">{i.name}</p>
                   <p className="text-[12.5px] text-muted">{[d.options, d.lens].filter(Boolean).join(" · ")}</p>
+                  {d.priceNote && <p className="mt-0.5 text-[12.5px] text-ink-2">{d.priceNote}</p>}
                 </div>
                 <p className="text-[14.5px] tabular-nums">{formatTaka(i.unitPrice * i.qty)}</p>
               </li>

@@ -9,7 +9,13 @@ import { prescriptionSummary } from "@/lib/store/prescription";
 /** Everything that tells two lines of the same product apart, as one text line. */
 export function lineDetails(item) {
   const options = (item.options ?? []).map((o) => o.value).join(", ");
-  return { options, lens: item.lens ? item.lens.name : "", rx: item.prescription ? prescriptionSummary(item.prescription) : "" };
+  return {
+    options,
+    lens: item.lens ? item.lens.name : "",
+    rx: item.prescription ? prescriptionSummary(item.prescription) : "",
+    // The power is not known yet, so the lens price is only a starting price.
+    priceNote: item.lens?.priceStatus === "estimate" ? "Lens price is for standard power, we confirm it by phone" : "",
+  };
 }
 
 /**
@@ -18,7 +24,7 @@ export function lineDetails(item) {
  * server recomputes them at checkout (Phase 3).
  */
 export default function CartLine({ item, onQty, onRemove, compact = false, onNavigate }) {
-  const { options, lens, rx } = lineDetails(item);
+  const { options, lens, rx, priceNote } = lineDetails(item);
   const size = compact ? "size-20" : "size-24 sm:size-28";
   return (
     <li className="flex gap-4 py-5">
@@ -40,6 +46,7 @@ export default function CartLine({ item, onQty, onRemove, compact = false, onNav
             {[options, lens, rx].filter(Boolean).join(" · ")}
           </p>
         )}
+        {priceNote && <p className="mt-1 text-[13px] leading-snug text-ink-2">{priceNote}</p>}
         <div className="mt-3 flex items-center justify-between">
           <div className="flex h-10 items-center rounded-full border border-line">
             <button type="button" aria-label={`Decrease quantity of ${item.name}`} disabled={item.qty <= 1} onClick={() => onQty(item.key, item.qty - 1)} className="grid size-10 place-items-center text-ink-2 disabled:opacity-35">

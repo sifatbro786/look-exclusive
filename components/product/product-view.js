@@ -10,7 +10,8 @@ import WishlistButton from "@/components/ui/wishlist-button";
 import { cart } from "@/lib/store/cart-store";
 import { defaultSelection, findVariant, variantDisplayName } from "@/lib/store/variants";
 import { reconcileSelection } from "@/lib/store/selection";
-import { emptyPrescription, lensLineKey, prescriptionSummary, serializePrescription, validatePrescription } from "@/lib/store/prescription";
+import { emptyPrescription, lensLineKey, prescriptionFor, prescriptionSummary, serializePrescription, validatePrescription } from "@/lib/store/prescription";
+import { lensLabel, packagesFor, quoteLens, resolveLens } from "@/lib/lens/pricing";
 import { displayPrice } from "@/lib/catalog/price";
 import { formatTaka } from "@/lib/format";
 import { siteConfig } from "@/lib/site-config";
@@ -24,12 +25,14 @@ const MAX_QTY = 10;
  *
  * Money shown here is display only; the server recomputes at checkout.
  */
-export default function ProductView({ product, badges = [], lensOptions = [], frameOnlyNote = "" }) {
+export default function ProductView({ product, badges = [], lensCatalogue = null, frameOnlyNote = "" }) {
   const { variants, variantOptions, imageGroups } = product;
 
   const [selection, setSelection] = useState(() => defaultSelection(variants));
   const [qty, setQty] = useState(1);
+  const [lensType, setLensType] = useState(null); // null = frame only
   const [lensSlug, setLensSlug] = useState(null);
+  const [lensStep, setLensStep] = useState("type");
   const [rx, setRx] = useState(emptyPrescription);
   const [showErrors, setShowErrors] = useState(false);
   const [added, setAdded] = useState(false);
@@ -46,9 +49,13 @@ export default function ProductView({ product, badges = [], lensOptions = [], fr
   const quantity = Math.min(qty, maxQty);
 
   const { price, compareAt, discount, flash } = displayPrice(product, variant);
-  const lens = lensOptions.find((l) => l.slug === lensSlug) ?? null;
-  const unitTotal = price + (lens?.price ?? 0);
-  const rxCheck = lens ? validatePrescription(rx) : { ok: true, errors: {} };
+  const lens = lensSlug ? resolveLens(lensCatalogue, lensSlug) : null;
+  const lineRx = prescriptionFor(rx, lensType?.rx);
+  const quote = lens ? quoteLens(lens, lineRx) : null;
+  // Power off the price list: no online price, so WhatsApp takes the order.
+  const askPrice = quote?.status === "quote";
+  const unitTotal = price + (quote?.price ?? 0);
+  const rxCheck = lensCheck();
 
   const group = imageGroups.find((g) => g.key === selection.Colour) ?? imageGroups[0];
   const images = group?.images ?? [];
@@ -68,16 +75,33 @@ export default function ProductView({ product, badges = [], lensOptions = [], fr
     return () => io.disconnect();
   }, []);
 
+  function lensCheck() {
+    if (!lensType) return { ok: true, errors: {} };
+    if (!lens) return { ok: false, step: "lens", errors: { lens: "Choose a lens" } };
+    if (!lineRx) return { ok: true, errors: {} };
+    return { step: "power", ...validatePrescription(lineRx, { needsAdd: lensType.rx === "progressive" }) };
+  }
+
+  const changeType = (type) => {
+    const list = type ? packagesFor(lensCatalogue, type.slug) : [];
+    setLensType(type);
+    // A type with a single lens has nothing to choose.
+    setLensSlug(list.length === 1 ? list[0].slug : null);
+    setShowErrors(false);
+    setAdded(false);
+  };
+
   const select = (axis, value) => {
     setSelection((cur) => reconcileSelection(variants, cur, axis, value));
     setAdded(false);
   };
 
   const addToCart = () => {
-    if (!variant || soldOut) return;
-    if (lens && !rxCheck.ok) {
+    if (!variant || soldOut || askPrice) return;
+    if (!rxCheck.ok) {
       setShowErrors(true);
-      powerRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      setLensStep(rxCheck.step);
+      powerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
     cart.add(
@@ -93,9 +117,9 @@ export default function ProductView({ product, badges = [], lensOptions = [], fr
         unitPrice: unitTotal,
         ...(lens
           ? {
-              lens: { slug: lens.slug, name: lens.name, price: lens.price },
-              prescription: serializePrescription(rx),
-              extraKey: lensLineKey(lens.slug, rx),
+              lens: { slug: lens.slug, name: lensLabel(lens, siteConfig.name), price: quote.price, priceStatus: quote.status },
+              ...(lineRx ? { prescription: serializePrescription(lineRx) } : {}),
+              extraKey: lensLineKey(lens.slug, lineRx),
             }
           : {}),
       },
@@ -106,7 +130,9 @@ export default function ProductView({ product, badges = [], lensOptions = [], fr
 
   const url = `${siteConfig.url}/product/${product.slug}`;
   const chosen = variantDisplayName(variant?.options ?? []);
-  const message = `Hi, I want to order: ${product.name}${chosen ? ` (${chosen})` : ""}${lens ? ` with ${lens.name}` : ""}.\n${url}`;
+  // Only a complete typed power is worth pasting; half of one would mislead.
+  const powerText = lens && lineRx?.method === "type" && rxCheck.ok ? `\nMy power: ${prescriptionSummary(lineRx)}` : "";
+  const message = `Hi, I want to order: ${product.name}${chosen ? ` (${chosen})` : ""}${lens ? ` with ${lensLabel(lens, siteConfig.name)}` : ""}.${powerText}\n${url}`;
   const whatsapp = `${siteConfig.contact.whatsappHref}?text=${encodeURIComponent(message)}`;
 
   const stockLabel = soldOut ? "Sold out" : stock <= 5 ? `Only ${stock} left` : "In stock";
@@ -142,7 +168,10 @@ export default function ProductView({ product, badges = [], lensOptions = [], fr
 
         <div>
           <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-            <p className="text-[34px] font-semibold tabular-nums">{formatTaka(unitTotal)}</p>
+            <p className="text-[34px] font-semibold tabular-nums">
+              {formatTaka(unitTotal)}
+              {askPrice && <span className="text-[19px] font-medium text-ink-2"> + lens</span>}
+            </p>
             {compareAt && !lens && (
               <s className="text-[19px] text-muted tabular-nums">
                 <span className="sr-only">Was </span>
@@ -153,7 +182,7 @@ export default function ProductView({ product, badges = [], lensOptions = [], fr
           </div>
           {lens ? (
             <p className="mt-1 text-[14.5px] text-ink-2">
-              Frame {formatTaka(price)} + {lens.name} {formatTaka(lens.price)}
+              Frame {formatTaka(price)} + {lens.name} {askPrice ? "(ask us for the price)" : `${quote.status === "estimate" ? "from " : ""}${formatTaka(quote.price)}`}
             </p>
           ) : (
             flash && <p className="mt-1 text-[14.5px] font-medium text-sale">Flash sale price</p>
@@ -177,16 +206,21 @@ export default function ProductView({ product, badges = [], lensOptions = [], fr
           </div>
         )}
 
-        {product.lensEligible && lensOptions.length > 0 && (
+        {lensCatalogue && (
           <PowerLens
             ref={powerRef}
-            lensOptions={lensOptions}
-            lens={lensSlug}
+            catalogue={lensCatalogue}
+            type={lensType}
+            onType={changeType}
+            lens={lens}
             onLens={(slug) => {
               setLensSlug(slug);
               setShowErrors(false);
               setAdded(false);
             }}
+            step={lensStep}
+            onStep={setLensStep}
+            quote={quote}
             rx={rx}
             onRx={(next) => {
               setRx(next);
@@ -225,10 +259,10 @@ export default function ProductView({ product, badges = [], lensOptions = [], fr
             <button
               type="button"
               onClick={addToCart}
-              disabled={soldOut}
+              disabled={soldOut || askPrice}
               className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-forest px-6 text-[16px] font-semibold text-ivory transition-colors hover:bg-forest-2 disabled:cursor-not-allowed disabled:bg-surface-2 disabled:text-muted"
             >
-              {soldOut ? "Sold out" : added ? (
+              {soldOut ? "Sold out" : askPrice ? "Lens price on request" : added ? (
                 <>
                   <Check className="size-5" strokeWidth={2.5} /> Added to cart
                 </>
@@ -246,9 +280,9 @@ export default function ProductView({ product, badges = [], lensOptions = [], fr
               </Link>
             </p>
           )}
-          {lens && showErrors && !rxCheck.ok && (
+          {showErrors && !rxCheck.ok && (
             <p className="text-[14.5px] text-sale" role="alert">
-              Please complete your eye power above ({prescriptionSummary(rx) ? "some details are missing" : "required"}).
+              {rxCheck.step === "lens" ? "Choose a lens above, or select Frame only." : "Some eye power details are missing above."}
             </p>
           )}
 
@@ -257,9 +291,11 @@ export default function ProductView({ product, badges = [], lensOptions = [], fr
             href={whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full border border-ink/20 bg-white text-[15.5px] font-medium transition-colors hover:border-ink"
+            className={`flex h-12 flex-1 items-center justify-center gap-2 rounded-full border text-[15.5px] font-medium transition-colors ${
+              askPrice ? "border-forest bg-forest text-ivory hover:bg-forest-2" : "border-ink/20 bg-white hover:border-ink"
+            }`}
           >
-            <MessageCircle className="size-5" strokeWidth={1.75} /> Order on WhatsApp
+            <MessageCircle className="size-5" strokeWidth={1.75} /> {askPrice ? "Ask the price on WhatsApp" : "Order on WhatsApp"}
           </a>
           <WishlistButton id={product.id} name={product.name} labelled />
           </div>
@@ -299,10 +335,10 @@ export default function ProductView({ product, badges = [], lensOptions = [], fr
           <button
             type="button"
             onClick={addToCart}
-            disabled={soldOut}
+            disabled={soldOut || askPrice}
             className="ml-auto h-12 shrink-0 rounded-full bg-forest px-7 text-[15.5px] font-semibold text-ivory disabled:bg-surface-2 disabled:text-muted"
           >
-            {soldOut ? "Sold out" : added ? "Added" : "Add to cart"}
+            {soldOut ? "Sold out" : askPrice ? "Price on request" : added ? "Added" : "Add to cart"}
           </button>
         </div>
       </div>
